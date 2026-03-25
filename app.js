@@ -1,4 +1,3 @@
-// ==================== STATE ====================
 let currentStep = 1;
 const totalSteps = 7;
 let currentTemplate = 'modern';
@@ -10,14 +9,10 @@ let isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
 let userName = localStorage.getItem('userName') || 'Demo User';
 let userEmail = localStorage.getItem('userEmail') || 'user@example.com';
 let freeCredits = parseInt(localStorage.getItem('freeCredits') || '3');
-
-// ==================== LOGIN & ACCOUNT LOGIC ====================
 function updateNavUI() {
     const getStartedBtn = document.getElementById('getStartedNav');
     const heroStartBtn = document.getElementById('heroStartBtn');
     const userMenu = document.getElementById('userMenu');
-    
-    // Update User Info
     const initialsMatch = userName.match(/\b\w/g) || [];
     const initials = ((initialsMatch.shift() || '') + (initialsMatch.pop() || '')).toUpperCase();
     
@@ -118,8 +113,6 @@ function handleSignOut() {
     showSection('landing');
     showToast('Signed out successfully.');
 }
-
-// ==================== PARTICLES ====================
 (function initParticles() {
     const canvas = document.getElementById('particleCanvas');
     const ctx = canvas.getContext('2d');
@@ -150,7 +143,6 @@ function handleSignOut() {
     function animate() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         particles.forEach(p => { p.update(); p.draw(); });
-        // Draw connections
         for (let i = 0; i < particles.length; i++) {
             for (let j = i + 1; j < particles.length; j++) {
                 const dx = particles[i].x - particles[j].x;
@@ -168,8 +160,6 @@ function handleSignOut() {
     }
     animate();
 })();
-
-// ==================== STAT COUNTER ANIMATION ====================
 function animateCounters() {
     document.querySelectorAll('.stat-number').forEach(el => {
         const target = parseInt(el.dataset.target);
@@ -182,10 +172,7 @@ function animateCounters() {
         }, 30);
     });
 }
-// Run on load
 setTimeout(animateCounters, 500);
-
-// ==================== NAVIGATION ====================
 function showSection(section) {
     document.querySelectorAll('.landing-section, .builder-section, .preview-section, .portfolio-section')
         .forEach(s => s.classList.add('hidden'));
@@ -206,8 +193,6 @@ function showSection(section) {
 }
 
 document.getElementById('navLogo').addEventListener('click', (e) => { e.preventDefault(); showSection('landing'); });
-
-// Mobile menu
 document.getElementById('mobileMenuBtn').addEventListener('click', function() {
     const links = document.getElementById('navLinks');
     links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
@@ -220,10 +205,7 @@ document.getElementById('mobileMenuBtn').addEventListener('click', function() {
     links.style.padding = '1rem 2rem';
     links.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
 });
-
-// ==================== FORM STEP NAVIGATION ====================
 function changeStep(direction) {
-    // Validate current step before moving forward
     if (direction === 1 && !validateStep(currentStep)) return;
     const prev = currentStep;
     currentStep = Math.max(1, Math.min(totalSteps, currentStep + direction));
@@ -258,8 +240,6 @@ function updateNavButtons() {
     document.getElementById('nextBtn').style.display = currentStep < totalSteps ? 'flex' : 'none';
     document.getElementById('generateBtn').style.display = currentStep === totalSteps ? 'flex' : 'none';
 }
-
-// Progress step click
 document.querySelectorAll('.progress-step').forEach(step => {
     step.addEventListener('click', () => {
         const target = parseInt(step.dataset.step);
@@ -272,8 +252,6 @@ document.querySelectorAll('.progress-step').forEach(step => {
         }
     });
 });
-
-// ==================== DYNAMIC ENTRIES ====================
 function addEducation() {
     const container = document.getElementById('educationEntries');
     const count = container.children.length;
@@ -306,7 +284,6 @@ function removeEntry(btn) {
     setTimeout(() => {
         card.remove();
         updateRemoveButtons(container);
-        // Renumber entries
         container.querySelectorAll('.entry-card').forEach((c, i) => {
             const h4 = c.querySelector('h4');
             const text = h4.textContent.replace(/#\d+/, `#${i + 1}`);
@@ -357,7 +334,7 @@ function createProjEntryHTML(idx) {
         <div class="form-grid">
             <div class="form-group"><label>Project Name</label><input type="text" name="projName" placeholder="e.g., E-commerce Platform"></div>
             <div class="form-group"><label>Technologies Used</label><input type="text" name="projTech" placeholder="e.g., React, Node.js, MongoDB"></div>
-            <div class="form-group"><label>Project Link</label><input type="url" name="projLink" placeholder="e.g., https://github.com/yourproject"></div>
+            <div class="form-group"><label>Project Link</label><input type="url" name="projLink" placeholder="e.g., https:
             <div class="form-group"><label>Duration</label><input type="text" name="projDuration" placeholder="e.g., Mar 2023 - Jun 2023"></div>
             <div class="form-group full-width"><label>Description</label><textarea name="projDescription" rows="3" placeholder="Describe the project..."></textarea>
             <button type="button" class="ai-suggest-btn" onclick="aiEnhanceEntry(this, 'projDescription')"><i class="fas fa-wand-magic-sparkles"></i> AI Enhance</button></div>
@@ -375,8 +352,6 @@ function createCertEntryHTML(idx) {
             <div class="form-group"><label>Credential ID</label><input type="text" name="certId" placeholder="e.g., ABC123XYZ"></div>
         </div></div>`;
 }
-
-// ==================== DATA COLLECTION ====================
 function collectFormData() {
     resumeData = {
         fullName: val('fullName'),
@@ -414,13 +389,10 @@ function collectEntries(containerId, fields) {
             const el = card.querySelector(`[name="${f}"]`);
             entry[f] = el ? el.value.trim() : '';
         });
-        // Only add if at least one field has data
         if (Object.values(entry).some(v => v)) entries.push(entry);
     });
     return entries;
 }
-
-// ==================== GENERATE RESUME ====================
 function generateResume() {
     const overlay = document.getElementById('loadingOverlay');
     overlay.classList.add('active');
@@ -432,16 +404,12 @@ function generateResume() {
         showToast('Resume generated successfully!');
     }, 1500);
 }
-
-// ==================== TEMPLATE SWITCHING ====================
 function switchTemplate(template) {
     currentTemplate = template;
     document.querySelectorAll('.template-btn').forEach(b => b.classList.remove('active'));
     document.querySelector(`.template-btn[data-template="${template}"]`).classList.add('active');
     renderResume();
 }
-
-// ==================== RESUME RENDERING ====================
 function renderResume() {
     const d = resumeData;
     const preview = document.getElementById('resumePreview');
@@ -563,8 +531,6 @@ function renderNeonTemplate(d) {
                 </div>`).join('')}</div>` : ''}
         </div>`;
 }
-
-// ==================== ATS CLEAN TEMPLATE (matches reference) ====================
 function renderAtsCleanTemplate(d) {
     const allSkills = [...(d.technicalSkills||[]), ...(d.softSkills||[])];
     const contactParts = [d.location, d.email, d.phone, d.website].filter(Boolean);
@@ -663,15 +629,11 @@ function renderAtsCleanTemplate(d) {
         </div>` : ''}
     </div>`;
 }
-
-// helper: split array into chunks
 function chunk(arr, size) {
     const out = [];
     for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
     return out;
 }
-
-// ==================== ATS PRO TEMPLATE (darker header bar) ====================
 function renderAtsProTemplate(d) {
     const allSkills = [...(d.technicalSkills||[]), ...(d.softSkills||[])];
     const contactParts = [d.location, d.email, d.phone, d.website].filter(Boolean);
@@ -747,8 +709,6 @@ function renderAtsProTemplate(d) {
         </div>
     </div>`;
 }
-
-// ==================== IMPORT RESUME FEATURE ====================
 function handleImportDrop(event) {
     event.preventDefault();
     document.getElementById('importDropArea').classList.remove('drag-over');
@@ -781,30 +741,19 @@ function processImportFile(file) {
 }
 
 function autoFillFromText(text) {
-    // Name: first capitalized line that seems like a name
     const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-    
-    // Email regex
     const emailMatch = text.match(/[\w.-]+@[\w.-]+\.\w+/);
     if (emailMatch) setField('email', emailMatch[0]);
-
-    // Phone regex
     const phoneMatch = text.match(/(\+?\d[\d\s\-().]{7,15}\d)/);
     if (phoneMatch) setField('phone', phoneMatch[0].trim());
-
-    // LinkedIn / Website
     const websiteMatch = text.match(/(?:linkedin\.com\/in\/|github\.com\/|https?:\/\/[\w./\-]+)[\w./\-]*/);
     if (websiteMatch) setField('website', websiteMatch[0]);
-
-    // First long non-email line as name
     for (const line of lines.slice(0, 5)) {
         if (!line.includes('@') && !line.match(/\d{5,}/) && line.split(' ').length >= 2 && line.split(' ').length <= 5 && line.length < 50) {
             setField('fullName', line);
             break;
         }
     }
-
-    // Job Title: line after name that contains profession keywords
     const titleKeywords = /engineer|developer|designer|manager|analyst|consultant|director|specialist|architect|scientist|intern|officer|executive|lead|head|coordinator/i;
     for (const line of lines.slice(1, 10)) {
         if (titleKeywords.test(line) && line.length < 80) {
@@ -812,8 +761,6 @@ function autoFillFromText(text) {
             break;
         }
     }
-
-    // Skills: look for comma-separated skill lists
     const skillsMatch = text.match(/skills?[:\s]+([A-Za-z0-9 ,/|•\-&+#.]+)/im);
     if (skillsMatch) {
         const skills = skillsMatch[1].split(/[,|•\n]/).map(s=>s.trim()).filter(s=>s.length > 1 && s.length < 30);
@@ -834,8 +781,6 @@ function setField(id, value) {
         }, 1500);
     }
 }
-
-// ==================== PORTFOLIO RENDERING ====================
 function renderPortfolio() {
     const d = resumeData;
     const page = document.getElementById('portfolioPage');
@@ -928,15 +873,12 @@ function renderPortfolio() {
                 <button class="btn btn-primary" onclick="sendContactMessage()"><i class="fas fa-paper-plane"></i> Send Message</button>
             </div>
         </div>`;
-    // Animate skill bars
     setTimeout(() => {
         document.querySelectorAll('.skill-bar-fill').forEach(bar => {
             bar.style.width = bar.dataset.width + '%';
         });
     }, 300);
 }
-
-// ==================== AI ENHANCEMENT ====================
 const aiEnhancements = {
     summary: [
         (t) => t.replace(/i am/gi, 'I am').replace(/\bi\b/g, 'I'),
@@ -1012,30 +954,23 @@ function closeAiModal() {
     document.getElementById('aiModal').classList.remove('active');
     aiTargetField = null;
 }
-
-// ==================== PDF DOWNLOAD ====================
 function downloadPDF() {
     const element = document.getElementById('resumePreview');
     if (!element || !element.innerHTML.trim()) {
         showToast('Please generate a resume first');
         return;
     }
-    
-    // Inject Credit System Wall
-    // Removed CheckCredits constraint
     showToast(`Generating PDF... (Credits left: ${freeCredits})`);
 
     const filename = `${resumeData.fullName || 'Resume'}_Resume.pdf`;
     const opt = {
-        margin: [10, 10, 10, 10], // Top, Right, Bottom, Left margins (in mm)
+        margin: [10, 10, 10, 10],
         filename: filename,
         image: { type: 'jpeg', quality: 1.0 },
         html2canvas: { scale: 3, useCORS: true, letterRendering: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        pagebreak: { mode: 'css', before: '.resume-section' } // Prevent cutting sections
+        pagebreak: { mode: 'css', before: '.resume-section' }
     };
-    
-    // Workaround for Chrome/Edge bug where filenames are changed to UUIDs
     html2pdf().set(opt).from(element).toPdf().get('pdf').then(function (pdf) {
         const blob = pdf.output('blob');
         const blobUrl = URL.createObjectURL(blob);
@@ -1050,31 +985,22 @@ function downloadPDF() {
         showToast('PDF downloaded successfully!');
     });
 }
-
-// ==================== WORD DOWNLOAD ====================
 function downloadWord() {
     const element = document.getElementById('resumePreview');
     if (!element || !element.innerHTML.trim()) {
         showToast('Please generate a resume first');
         return;
     }
-    
-    // Inject Credit System Wall
-    // Removed CheckCredits constraint
     showToast(`Downloading Word Document... (Credits left: ${freeCredits})`);
     
     const filename = `${resumeData.fullName || 'Resume'}_Resume.doc`;
-    
-    // Create HTML structure compatible with MS Word
-    const preHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Resume</title></head><body>";
+    const preHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http:
     const postHtml = "</body></html>";
     const html = preHtml + element.innerHTML + postHtml;
 
     const blob = new Blob(['\ufeff', html], {
         type: 'application/msword'
     });
-    
-    // Create a link and trigger download
     const url = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(html);
     
     const downloadLink = document.createElement("a");
@@ -1090,8 +1016,6 @@ function downloadWord() {
     document.body.removeChild(downloadLink);
     showToast('Word Document downloaded successfully!');
 }
-
-// ==================== TOAST ====================
 function showToast(message) {
     const container = document.getElementById('toastContainer');
     const toast = document.createElement('div');
@@ -1100,8 +1024,6 @@ function showToast(message) {
     container.appendChild(toast);
     setTimeout(() => toast.remove(), 3000);
 }
-
-// ==================== SCROLL ANIMATIONS ====================
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1117,8 +1039,6 @@ document.querySelectorAll('.feature-card, .step-card').forEach(el => {
     el.style.transition = 'all 0.6s ease';
     observer.observe(el);
 });
-
-// ==================== THEME TOGGLE ====================
 function toggleTheme() {
     document.body.classList.toggle('light-theme');
     const isLight = document.body.classList.contains('light-theme');
@@ -1169,7 +1089,6 @@ function clearAllData() {
         window.location.reload();
     }
 }
-// Load saved theme
 (function loadTheme() {
     const saved = localStorage.getItem('theme');
     if (saved === 'light') {
@@ -1177,8 +1096,6 @@ function clearAllData() {
         document.getElementById('themeIcon').className = 'fas fa-sun';
     }
 })();
-
-// ==================== LOCALSTORAGE SAVE/LOAD ====================
 function saveToLocalStorage() {
     const formData = {};
     const fields = ['fullName', 'jobTitle', 'email', 'phone', 'location', 'website', 'summary',
@@ -1205,18 +1122,13 @@ function loadFromLocalStorage() {
         showToast('Previous progress restored!');
     } catch(e) {}
 }
-// Auto-load on page init
 loadFromLocalStorage();
-
-// Auto-save every 10 seconds
 setInterval(() => {
     const form = document.getElementById('resumeForm');
     if (form && !document.getElementById('builderSection').classList.contains('hidden')) {
         saveToLocalStorage();
     }
 }, 10000);
-
-// ==================== PHOTO UPLOAD ====================
 function handlePhotoUpload(event) {
     const file = event.target.files[0];
     if (!file) return;
@@ -1230,33 +1142,24 @@ function handlePhotoUpload(event) {
     };
     reader.readAsDataURL(file);
 }
-// Click handler for photo area
 document.getElementById('photoUploadArea')?.addEventListener('click', () => {
     document.getElementById('profilePhoto').click();
 });
-
-// ==================== COLOR PICKER ====================
 function changeAccentColor(color) {
     accentColor = color;
     document.querySelectorAll('.color-preset').forEach(b => b.classList.remove('active'));
     const match = document.querySelector(`.color-preset[data-color="${color}"]`);
     if (match) match.classList.add('active');
-    // Re-render resume with new accent
     renderResume();
     showToast('Accent color updated!');
 }
-
-// ==================== SKILL LEVEL GENERATOR ====================
 function getSkillLevel(skill) {
-    // Generate consistent pseudo-random skill level based on skill name
     let hash = 0;
     for (let i = 0; i < skill.length; i++) {
         hash = skill.charCodeAt(i) + ((hash << 5) - hash);
     }
-    return 65 + Math.abs(hash % 30); // Range: 65-95%
+    return 65 + Math.abs(hash % 30);
 }
-
-// ==================== PRINT RESUME ====================
 function printResume() {
     const previewSection = document.getElementById('previewSection');
     if (previewSection.classList.contains('hidden')) {
@@ -1265,23 +1168,17 @@ function printResume() {
     }
     window.print();
 }
-
-// ==================== SHARE PORTFOLIO ====================
 function sharePortfolio() {
     collectFormData();
-    // Create a compact shareable data object
     const shareData = {
         n: resumeData.fullName, t: resumeData.jobTitle,
         e: resumeData.email, s: resumeData.summary
     };
     const encoded = btoa(encodeURIComponent(JSON.stringify(shareData)));
     const shareUrl = `${window.location.origin}${window.location.pathname}#shared=${encoded}`;
-
-    // Copy to clipboard
     navigator.clipboard.writeText(shareUrl).then(() => {
         showToast('Share link copied to clipboard!');
     }).catch(() => {
-        // Fallback
         const input = document.createElement('input');
         input.value = shareUrl;
         document.body.appendChild(input);
@@ -1291,8 +1188,6 @@ function sharePortfolio() {
         showToast('Share link copied!');
     });
 }
-
-// ==================== CONTACT FORM ====================
 function sendContactMessage() {
     const name = document.getElementById('contactName')?.value.trim();
     const email = document.getElementById('contactEmail')?.value.trim();
@@ -1301,7 +1196,6 @@ function sendContactMessage() {
         showToast('Please fill all fields');
         return;
     }
-    // Open mailto with pre-filled data
     const mailto = `mailto:${resumeData.email}?subject=Portfolio Contact from ${name}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
     window.open(mailto);
     showToast('Opening email client...');

@@ -1,4 +1,4 @@
-/* ==================== CSS VARIABLES & RESET ==================== */
+
 :root {
     --bg-primary: #0a0a0f;
     --bg-secondary: #12121a;
@@ -50,7 +50,6 @@ body {
     background-clip: text;
 }
 
-/* ==================== NAVBAR ==================== */
 .navbar {
     position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
     padding: 1rem 2rem;
@@ -95,7 +94,6 @@ body {
 }
 .mobile-menu-btn span { width: 24px; height: 2px; background: var(--text-primary); transition: var(--transition); border-radius: 2px; }
 
-/* ==================== BUTTONS ==================== */
 .btn {
     display: inline-flex; align-items: center; gap: 0.5rem;
     padding: 0.75rem 1.5rem; border-radius: var(--radius-xl);
@@ -113,7 +111,6 @@ body {
 .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(56,189,248,0.3); }
 .btn-lg { padding: 1rem 2rem; font-size: 1rem; }
 
-/* ==================== HERO ==================== */
 .hero {
     min-height: 100vh; display: flex; align-items: center; justify-content: center;
     padding: 8rem 2rem 4rem; max-width: 1280px; margin: 0 auto;
@@ -136,7 +133,6 @@ body {
 .stat-label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
 .hero-visual { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; min-height: 400px; }
 
-/* Floating Cards */
 .floating-card {
     position: absolute; border-radius: var(--radius-lg); padding: 1.5rem;
     background: var(--bg-card); border: 1px solid var(--border-color);
@@ -153,7 +149,6 @@ body {
 .mini-dots { display: flex; gap: 6px; margin-top: 12px; }
 .mini-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); opacity: 0.5; }
 
-/* ==================== FEATURES ==================== */
 .features, .how-it-works, .cta-section {
     max-width: 1280px; margin: 0 auto; padding: 6rem 2rem;
     position: relative; z-index: 1;
@@ -182,7 +177,6 @@ body {
 .feature-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
 .feature-card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
 
-/* ==================== STEPS ==================== */
 .steps-container { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
 .step-card {
     flex: 1; min-width: 240px; max-width: 320px;
@@ -197,7 +191,6 @@ body {
 .step-card p { color: var(--text-secondary); font-size: 0.85rem; }
 .step-connector { color: var(--text-muted); font-size: 1.2rem; }
 
-/* ==================== CTA ==================== */
 .cta-section { text-align: center; }
 .cta-content {
     padding: 4rem 3rem; border-radius: var(--radius-xl);
@@ -207,11 +200,9 @@ body {
 .cta-content h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem; }
 .cta-content p { color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 2rem; }
 
-/* ==================== BUILDER ==================== */
 .builder-section { padding: 6rem 2rem 4rem; position: relative; z-index: 1; }
 .builder-container { max-width: 800px; margin: 0 auto; }
 
-/* Progress Bar */
 .progress-bar-container { margin-bottom: 3rem; }
 .progress-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; margin-bottom: 1.5rem; }
 .progress-fill { height: 100%; background: var(--gradient-1); transition: width 0.5s ease; border-radius: 4px; }
@@ -232,7 +223,6 @@ body {
 .progress-step.completed span { background: rgba(108,92,231,0.3); border-color: var(--accent-1); }
 .progress-step small { font-size: 0.7rem; color: var(--text-muted); }
 
-/* Form Steps */
 .form-step { display: none; animation: fadeInUp 0.4s ease; }
 .form-step.active { display: block; }
 .form-step-header { text-align: center; margin-bottom: 2.5rem; }
@@ -274,7 +264,6 @@ body {
 }
 .ai-suggest-btn:hover { background: rgba(168,85,247,0.25); transform: scale(1.03); }
 
-/* Entry cards */
 .entry-card {
     padding: 1.5rem; margin-bottom: 1rem; border-radius: var(--radius-lg);
     background: var(--bg-card); border: 1px solid var(--border-color);
@@ -299,12 +288,10 @@ body {
 }
 .add-entry-btn:hover { border-color: var(--accent-2); color: var(--accent-2); background: rgba(168,85,247,0.05); }
 
-/* Form Navigation */
 .form-navigation { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); }
 .btn-generate { background: linear-gradient(135deg, #10b981, #38bdf8); }
 .btn-generate:hover { box-shadow: 0 6px 24px rgba(16,185,129,0.4); }
 
-/* ==================== PREVIEW ==================== */
 .preview-section { padding: 5rem 2rem 4rem; position: relative; z-index: 1; }
 .preview-container { max-width: 1200px; margin: 0 auto; }
 .preview-controls {
@@ -337,7 +324,6 @@ body {
 .executive-preview::before { background: #0f172a; }
 .preview-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
 
-/* Resume Preview */
 .resume-preview-wrapper {
     display: flex; justify-content: center; padding: 2rem;
     background: rgba(255,255,255,0.02); border-radius: var(--radius-lg);
@@ -349,8 +335,6 @@ body {
     font-family: 'Inter', sans-serif; overflow: hidden;
 }
 
-/* ==================== RESUME TEMPLATES ==================== */
-/* -- Modern Template -- */
 .resume-modern .resume-header {
     background: linear-gradient(135deg, #6c5ce7, #a855f7);
     color: #fff; padding: 2.5rem 2rem;
@@ -378,7 +362,6 @@ body {
 }
 .resume-modern .summary-text { font-size: 0.9rem; color: #444; line-height: 1.7; }
 
-/* -- Classic Template -- */
 .resume-classic .resume-header {
     background: #1e3a5f; color: #fff; padding: 2rem;
     text-align: center;
@@ -405,7 +388,6 @@ body {
 }
 .resume-classic .summary-text { font-size: 0.9rem; color: #444; line-height: 1.7; }
 
-/* -- Zen Minimal Template -- */
 .resume-zen { background: #fafafa; color: #333; font-family: 'Inter', sans-serif; padding: 2rem; }
 .zen-header { display: flex; align-items: center; gap: 2rem; border-bottom: 2px solid #e5e5e5; padding-bottom: 2rem; margin-bottom: 2rem; }
 .zen-photo { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; }
@@ -424,7 +406,6 @@ body {
 .zen-skills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .zen-skills span { font-size: 0.85rem; padding: 0.3rem 0.8rem; border: 1px solid #ddd; border-radius: 20px; color: #555; }
 
-/* -- Neon Colorful Template -- */
 .resume-neon { display: grid; grid-template-columns: 260px 1fr; background: #fff; color: #333; min-height: 297mm; font-family: 'Outfit', sans-serif;}
 .neon-sidebar { background: #0f172a; color: #fff; padding: 2.5rem 1.5rem; position: relative; overflow: hidden; }
 .neon-sidebar::before { content: ''; position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: #ec4899; filter: blur(60px); opacity: 0.5; border-radius: 50%; }
@@ -449,7 +430,6 @@ body {
 .neon-date { font-size: 0.8rem; color: #94a3b8; font-weight: 600; background: #f1f5f9; padding: 0.2rem 0.5rem; border-radius: 4px; }
 .neon-card p { font-size: 0.9rem; color: #475569; line-height: 1.6; margin-top: 0.5rem; }
 
-/* -- Executive Template -- */
 .resume-executive .resume-header {
     background: #0f172a; color: #fff; padding: 2.5rem 2rem;
     display: flex; justify-content: space-between; align-items: center;
@@ -475,7 +455,6 @@ body {
 }
 .resume-executive .summary-text { font-size: 0.9rem; color: #475569; line-height: 1.7; }
 
-/* ==================== PORTFOLIO ==================== */
 .portfolio-section { position: relative; z-index: 1; }
 .portfolio-page { min-height: 100vh; }
 .portfolio-nav-bar {
@@ -486,7 +465,6 @@ body {
     z-index: 100;
 }
 
-/* Portfolio Styles */
 .portfolio-hero {
     min-height: 100vh; display: flex; align-items: center; padding: 6rem 2rem;
     background: linear-gradient(135deg, rgba(108,92,231,0.1), rgba(56,189,248,0.05));
@@ -552,7 +530,6 @@ body {
 .contact-item:hover { border-color: var(--accent-2); }
 .contact-item i { color: var(--accent-2); }
 
-/* ==================== MODAL ==================== */
 .modal-overlay {
     display: none; position: fixed; inset: 0; z-index: 2000;
     background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
@@ -591,7 +568,6 @@ body {
 .ai-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
 .modal-body label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; display: block; }
 
-/* ==================== TOAST ==================== */
 .toast-container { position: fixed; bottom: 2rem; right: 2rem; z-index: 3000; display: flex; flex-direction: column; gap: 0.5rem; }
 .toast {
     padding: 1rem 1.5rem; border-radius: var(--radius-md);
@@ -602,7 +578,6 @@ body {
 }
 .toast i { color: var(--accent-2); }
 
-/* ==================== LOADING ==================== */
 .loading-overlay {
     display: none; position: fixed; inset: 0; z-index: 2500;
     background: rgba(10,10,15,0.9); backdrop-filter: blur(8px);
@@ -616,7 +591,6 @@ body {
     animation: spin 0.8s linear infinite;
 }
 
-/* ==================== ANIMATIONS ==================== */
 @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
@@ -624,7 +598,6 @@ body {
 @keyframes slideInRight { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes fadeOut { to { opacity: 0; transform: translateX(100px); } }
 
-/* ==================== RESPONSIVE ==================== */
 @media (max-width: 1024px) {
     .hero { flex-direction: column; text-align: center; padding-top: 6rem; }
     .hero-title { font-size: 2.5rem; }
@@ -657,7 +630,6 @@ body {
     .resume-executive .header-right { text-align: center; margin-top: 1rem; }
 }
 
-/* ==================== LIGHT THEME ==================== */
 body.light-theme {
     --bg-primary: #f5f5fa;
     --bg-secondary: #ffffff;
@@ -681,7 +653,6 @@ body.light-theme #particleCanvas {
     opacity: 0.15;
 }
 
-/* ==================== THEME TOGGLE ==================== */
 .theme-toggle {
     width: 40px; height: 40px; border-radius: 50%;
     background: var(--bg-card); border: 1.5px solid var(--border-color);
@@ -695,7 +666,6 @@ body.light-theme #particleCanvas {
     transform: rotate(20deg);
 }
 
-/* ==================== PHOTO UPLOAD ==================== */
 .photo-upload-area {
     display: flex; align-items: center; gap: 1.5rem;
     padding: 1.2rem; border-radius: var(--radius-lg);
@@ -725,7 +695,6 @@ body.light-theme #particleCanvas {
     font-size: 0.75rem; color: var(--text-muted);
 }
 
-/* ==================== COLOR PICKER ==================== */
 .color-picker-group h3 {
     font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem;
     display: flex; align-items: center; gap: 0.5rem;
@@ -752,7 +721,6 @@ body.light-theme #particleCanvas {
     background: none; padding: 0;
 }
 
-/* ==================== SKILL PROGRESS BARS ==================== */
 .portfolio-skill-bar-container {
     margin-bottom: 2rem;
 }
@@ -781,10 +749,9 @@ body.light-theme #particleCanvas {
     width: 0;
 }
 .skill-bar-fill.animated {
-    /* width set dynamically */
+    
 }
 
-/* Resume photo styles */
 .resume-photo {
     width: 80px; height: 80px; border-radius: 50%;
     object-fit: cover; border: 3px solid rgba(255,255,255,0.3);
@@ -797,7 +764,6 @@ body.light-theme #particleCanvas {
     box-shadow: 0 0 30px rgba(168,85,247,0.3);
 }
 
-/* ==================== PORTFOLIO CONTACT FORM ==================== */
 .portfolio-contact-form {
     max-width: 500px; margin: 0 auto;
 }
@@ -825,7 +791,6 @@ body.light-theme #particleCanvas {
     width: 100%; justify-content: center;
 }
 
-/* ==================== PRINT STYLES ==================== */
 @media print {
     body { background: #fff !important; }
     .navbar, .portfolio-nav-bar, .preview-controls,
@@ -842,7 +807,6 @@ body.light-theme #particleCanvas {
     }
 }
 
-/* ==================== IMPORT RESUME CARD ==================== */
 .import-resume-card label { font-size: 1rem; margin-bottom: 0.6rem; display: block; }
 .import-drop-area {
     border: 2px dashed var(--border-color);
@@ -859,7 +823,6 @@ body.light-theme #particleCanvas {
 }
 .import-drop-area p { font-size: 0.95rem; color: var(--text-primary); }
 
-/* ==================== ATS TEMPLATE BADGE ==================== */
 .ats-badge {
     background: #27ae60;
     color: white;
@@ -871,7 +834,6 @@ body.light-theme #particleCanvas {
     vertical-align: middle;
 }
 
-/* Template previews for new ATS */
 .ats-clean-preview {
     background: white;
     border-left: 4px solid #1a1a2e;
@@ -909,7 +871,6 @@ body.light-theme #particleCanvas {
     box-shadow: 0 5px 0 #eee, 0 10px 0 #ccc, 0 15px 0 #eee;
 }
 
-/* ==================== ATS CLEAN / PRO SHARED TYPOGRAPHY ==================== */
 .ats-clean-wrap, .ats-pro-wrap {
     font-family: 'Times New Roman', Times, serif;
     color: #111;
@@ -918,7 +879,6 @@ body.light-theme #particleCanvas {
     line-height: 1.5;
 }
 
-/* ATS Clean — centered header */
 .ats-header {
     text-align: center;
     margin-bottom: 10px;
@@ -942,7 +902,6 @@ body.light-theme #particleCanvas {
     margin-top: 4px;
 }
 
-/* Section headers */
 .ats-section { margin-top: 12px; }
 .ats-section h2 {
     font-size: 11pt;
@@ -958,7 +917,6 @@ hr.ats-rule {
     margin: 2px 0 6px 0;
 }
 
-/* Entry rows */
 .ats-entry { margin-bottom: 8px; }
 .ats-entry-header {
     display: flex;
@@ -977,7 +935,6 @@ hr.ats-rule {
 }
 .ats-bullets li { margin-bottom: 2px; }
 
-/* ATS Pro — dark header bar */
 .ats-pro-header-bar {
     background: #2c3e50;
     color: white;
@@ -1000,7 +957,6 @@ hr.ats-rule {
 .ats-pro-wrap .ats-section h2 { color: #2c3e50; }
 .ats-pro-wrap hr.ats-rule { border-top-color: #2c3e50; }
 
-/* ==================== FOOTER ==================== */
 .landing-footer {
     background: var(--bg-secondary);
     padding: 4rem 2rem 2rem;
@@ -1051,7 +1007,6 @@ hr.ats-rule {
     font-size: 0.9rem;
 }
 
-/* Contact Form Specifics */
 .contact-form {
     display: flex;
     flex-direction: column;
