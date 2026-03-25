@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Resume & Portfolio Builder - Create professional resumes and portfolios effortlessly with AI-powered suggestions.">
+    <title>AI Resume & Portfolio Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Particle Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="navLogo">
+                <i class="fas fa-robot"></i>
+                <span>AI Resume Builder</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#features" class="nav-link" data-section="landing">Features</a>
+                <a href="#how-it-works" class="nav-link" data-section="landing">How It Works</a>
+                <a href="#" class="nav-link" id="navBuilder" onclick="showSection('builder')">Builder</a>
+                <a href="#" class="nav-link" id="navPortfolio" onclick="showSection('portfolio')">Portfolio</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <button class="nav-cta" id="getStartedNav" onclick="showSection('builder')">
+                Get Started <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== LANDING PAGE ==================== -->
+    <section class="landing-section" id="landingSection">
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-sparkles"></i> AI-Powered Resume Building
+                </div>
+                <h1 class="hero-title">
+                    Build Your <span class="gradient-text">Professional Resume</span> & Portfolio in Minutes
+                </h1>
+                <p class="hero-subtitle">
+                    Simply fill out a form in plain English. Our AI transforms your information into 
+                    stunning, professional resumes and portfolio pages — ready to download and share.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" id="heroStartBtn" onclick="showSection('builder')">
+                        <i class="fas fa-rocket"></i> Start Building Free
+                    </button>
+                    <button class="btn btn-outline btn-lg" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+                        <i class="fas fa-play"></i> See How It Works
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="15000">0</span>+
+                        <span class="stat-label">Resumes Created</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="5">0</span>
+                        <span class="stat-label">Templates</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="98">0</span>%
+                        <span class="stat-label">Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <div class="mini-resume">
+                        <div class="mini-header"></div>
+                        <div class="mini-line w80"></div>
+                        <div class="mini-line w60"></div>
+                        <div class="mini-line w90"></div>
+                        <div class="mini-line w70"></div>
+                        <div class="mini-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    <span>AI Enhanced</span>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>PDF Ready</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="features" id="features">
+            <div class="section-header">
+                <span class="section-badge">Features</span>
+                <h2>Everything You Need to <span class="gradient-text">Stand Out</span></h2>
+                <p>Powerful tools to create professional resumes and portfolios effortlessly.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-pen-fancy"></i></div>
+                    <h3>Plain English Input</h3>
+                    <p>Just describe yourself naturally. No formatting hassles — we handle the rest.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                    <h3>Multiple Templates</h3>
+                    <p>Choose from 5 professionally designed resume templates to match your style.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                    <h3>AI Suggestions</h3>
+                    <p>Get intelligent suggestions to improve your content and make it more impactful.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-file-pdf"></i></div>
+                    <h3>PDF Download</h3>
+                    <p>Generate and download your resume as a high-quality PDF in one click.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Portfolio Generator</h3>
+                    <p>Automatically create a stunning personal portfolio website from your data.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-mobile-screen"></i></div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Works beautifully on all devices — desktop, tablet, and mobile.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="how-it-works" id="how-it-works">
+            <div class="section-header">
+                <span class="section-badge">Process</span>
+                <h2>How It <span class="gradient-text">Works</span></h2>
+                <p>Three simple steps to your professional resume and portfolio.</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fas fa-keyboard"></i></div>
+                    <h3>Fill the Form</h3>
+                    <p>Enter your details step by step — personal info, education, skills, experience, and more.</p>
+                </div>
+                <div class="step-connector"><i class="fas fa-chevron-right"></i></div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                    <h3>AI Enhances</h3>
+                    <p>Our AI polishes your content, suggesting improvements for maximum impact.</p>
+                </div>
+                <div class="step-connector"><i class="fas fa-chevron-right"></i></div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fas fa-download"></i></div>
+                    <h3>Download & Share</h3>
+                    <p>Preview your resume, download as PDF, or generate your portfolio page.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Build Your <span class="gradient-text">Dream Resume</span>?</h2>
+                <p>Join thousands of professionals who landed their dream jobs with our AI-powered builder.</p>
+                <button class="btn btn-primary btn-lg" onclick="showSection('builder')">
+                    <i class="fas fa-rocket"></i> Start Building Now
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BUILDER SECTION ==================== -->
+    <section class="builder-section hidden" id="builderSection">
+        <div class="builder-container">
+            <!-- Progress Bar -->
+            <div class="progress-bar-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 14.28%"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="progress-step active" data-step="1"><span>1</span><small>Personal</small></div>
+                    <div class="progress-step" data-step="2"><span>2</span><small>Education</small></div>
+                    <div class="progress-step" data-step="3"><span>3</span><small>Skills</small></div>
+                    <div class="progress-step" data-step="4"><span>4</span><small>Experience</small></div>
+                    <div class="progress-step" data-step="5"><span>5</span><small>Projects</small></div>
+                    <div class="progress-step" data-step="6"><span>6</span><small>Certs</small></div>
+                    <div class="progress-step" data-step="7"><span>7</span><small>Extras</small></div>
+                </div>
+            </div>
+
+            <!-- Form Steps -->
+            <form id="resumeForm" onsubmit="return false;">
+                <!-- Step 1: Personal Info -->
+                <div class="form-step active" id="step1">
+                    <div class="form-step-header">
+                        <div class="step-icon-large"><i class="fas fa-user"></i></div>
+                        <h2>Personal Information</h2>
+                        <p>Let's start with the basics. Tell us about yourself.</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label><i class="fas fa-camera"></i> Profile Photo (optional)</label>
+                            <div class="photo-upload-area" id="photoUploadArea">
+                                <div class="photo-preview" id="photoPreview">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="photo-upload-text">
+                                    <p>Click or drag to upload photo</p>
+                                    <small>JPG, PNG — Max 2MB</small>
+                                </div>
+                                <input type="file" id="profilePhoto" accept="image/*" onchange="handlePhotoUpload(event)" hidden>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="fullName" placeholder="e.g., John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jobTitle"><i class="fas fa-briefcase"></i> Professional Title</label>
+                            <input type="text" id="jobTitle" placeholder="e.g., Full Stack Developer">
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="email" placeholder="e.g., john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                            <input type="tel" id="phone" placeholder="e.g., +1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="location"><i class="fas fa-location-dot"></i> Location</label>
+                            <input type="text" id="location" placeholder="e.g., New York, NY">
+                        </div>
+                        <div class="form-group">
+                            <label for="website"><i class="fas fa-globe"></i> Website / LinkedIn</label>
+                            <input type="url" id="website" placeholder="e.g., https://linkedin.com/in/johndoe">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="summary"><i class="fas fa-align-left"></i> Professional Summary</label>
+                            <textarea id="summary" rows="4" placeholder="Describe yourself in a few sentences. e.g., 'Passionate full-stack developer with 5+ years of experience building scalable web applications...'"></textarea>
+                            <button type="button" class="ai-suggest-btn" onclick="aiEnhance('summary')">
+                                <i class="fas fa-wand-magic-sparkles"></i> AI Enhance
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Education -->
+                <div class="form-step" id="step2">
+                    <div class="form-step-header">
+                        <div class="step-icon-large"><i class="fas fa-graduation-cap"></i></div>
+                        <h2>Education</h2>
+                        <p>Add your educational background.</p>
+                    </div>
+                    <div id="educationEntries">
+                        <div class="entry-card" data-index="0">
+                            <div class="entry-header">
+                                <h4><i class="fas fa-university"></i> Education #1</h4>
+                                <button type="button" class="remove-entry-btn" onclick="removeEntry(this)" style="display:none">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Degree / Program</label>
+                                    <input type="text" name="eduDegree" placeholder="e.g., Bachelor of Science in Computer Science">
+                                </div>
+                                <div class="form-group">
+                                    <label>Institution</label>
+                                    <input type="text" name="eduInstitution" placeholder="e.g., MIT">
+                                </div>
+                                <div class="form-group">
+                                    <label>Duration</label>
+                                    <input type="text" name="eduDuration" placeholder="e.g., 2019 - 2023">
+                                </div>
+                                <div class="form-group">
+                                    <label>GPA / Grade</label>
+                                    <input type="text" name="eduGpa" placeholder="e.g., 3.8 / 4.0">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Description (optional)</label>
+                                    <textarea name="eduDescription" rows="2" placeholder="e.g., Relevant coursework, honors, activities..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="add-entry-btn" onclick="addEducation()">
+                        <i class="fas fa-plus"></i> Add Another Education
+                    </button>
+                </div>
+
+                <!-- Step 3: Skills -->
+                <div class="form-step" id="step3">
+                    <div class="form-step-header">
+                        <div class="step-icon-large"><i class="fas fa-code"></i></div>
+                        <h2>Skills</h2>
+                        <p>List your technical and soft skills.</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="technicalSkills"><i class="fas fa-laptop-code"></i> Technical Skills</label>
+                            <textarea id="technicalSkills" rows="3" placeholder="e.g., JavaScript, Python, React, Node.js, SQL, Docker, AWS, Git..."></textarea>
+                            <small class="form-hint">Separate skills with commas</small>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="softSkills"><i class="fas fa-people-arrows"></i> Soft Skills</label>
+                            <textarea id="softSkills" rows="3" placeholder="e.g., Team Leadership, Communication, Problem Solving, Time Management..."></textarea>
+                            <small class="form-hint">Separate skills with commas</small>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="languages"><i class="fas fa-language"></i> Languages</label>
+                            <input type="text" id="languages" placeholder="e.g., English (Native), Spanish (Fluent), French (Basic)">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="tools"><i class="fas fa-toolbox"></i> Tools & Technologies</label>
+                            <textarea id="tools" rows="2" placeholder="e.g., VS Code, Figma, Jira, Postman, Linux, Webpack..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Experience -->
+                <div class="form-step" id="step4">
+                    <div class="form-step-header">
+                        <div class="step-icon-large"><i class="fas fa-briefcase"></i></div>
+                        <h2>Work Experience</h2>
+                        <p>Tell us about your professional experience.</p>
+                    </div>
+                    <div id="experienceEntries">
+                        <div class="entry-card" data-index="0">
+                            <div class="entry-header">
+                                <h4><i class="fas fa-building"></i> Experience #1</h4>
+                                <button type="button" class="remove-entry-btn" onclick="removeEntry(this)" style="display:none">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Job Title</label>
+                                    <input type="text" name="expTitle" placeholder="e.g., Senior Frontend Developer">
+                                </div>
+                                <div class="form-group">
+                                    <label>Company</label>
+                                    <input type="text" name="expCompany" placeholder="e.g., Google">
+                                </div>
+                                <div class="form-group">
+                                    <label>Duration</label>
+                                    <input type="text" name="expDuration" placeholder="e.g., Jan 2021 - Present">
+                                </div>
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" name="expLocation" placeholder="e.g., San Francisco, CA">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Description</label>
+                                    <textarea name="expDescription" rows="4" placeholder="Describe your responsibilities and achievements. e.g., 'Led a team of 5 developers to build a customer-facing dashboard that improved user engagement by 40%...'"></textarea>
+                                    <button type="button" class="ai-suggest-btn" onclick="aiEnhanceEntry(this, 'expDescription')">
+                                        <i class="fas fa-wand-magic-sparkles"></i> AI Enhance
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="add-entry-btn" onclick="addExperience()">
+                        <i class="fas fa-plus"></i> Add Another Experience
+                    </button>
+                </div>
+
+                <!-- Step 5: Projects -->
+                <div class="form-step" id="step5">
+                    <div class="form-step-header">
+                        <div class="step-icon-large"><i class="fas fa-diagram-project"></i></div>
+                        <h2>Projects</h2>
+                        <p>Showcase your notable projects.</p>
+                    </div>
+                    <div id="projectEntries">
+                        <div class="entry-card" data-index="0">
+                            <div class="entry-header">
+                                <h4><i class="fas fa-code-branch"></i> Project #1</h4>
+                                <button type="button" class="remove-entry-btn" onclick="removeEntry(this)" style="display:none">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Project Name</label>
+                                    <input type="text" name="projName" placeholder="e.g., E-commerce Platform">
+                                </div>
+                                <div class="form-group">
+                                    <label>Technologies Used</label>
+                                    <input type="text" name="projTech" placeholder="e.g., React, Node.js, MongoDB">
+                                </div>
+                                <div class="form-group">
+                                    <label>Project Link (optional)</label>
+                                    <input type="url" name="projLink" placeholder="e.g., https://github.com/yourproject">
+                                </div>
+                                <div class="form-group">
+                                    <label>Duration</label>
+                                    <input type="text" name="projDuration" placeholder="e.g., Mar 2023 - Jun 2023">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Description</label>
+                                    <textarea name="projDescription" rows="3" placeholder="Describe the project, your role, and key outcomes..."></textarea>
+                                    <button type="button" class="ai-suggest-btn" onclick="aiEnhanceEntry(this, 'projDescription')">
+                                        <i class="fas fa-wand-magic-sparkles"></i> AI Enhance
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="add-entry-btn" onclick="addProject()">
+                        <i class="fas fa-plus"></i> Add Another Project
+                    </button>
+                </div>
+
+                <!-- Step 6: Certifications -->
+                <div class="form-step" id="step6">
+                    <div class="form-step-header">
+                        <div class="step-icon-large"><i class="fas fa-certificate"></i></div>
+                        <h2>Certifications</h2>
+                        <p>Add your certifications and licenses.</p>
+                    </div>
+                    <div id="certEntries">
+                        <div class="entry-card" data-index="0">
+                            <div class="entry-header">
+                                <h4><i class="fas fa-award"></i> Certification #1</h4>
+                                <button type="button" class="remove-entry-btn" onclick="removeEntry(this)" style="display:none">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Certification Name</label>
+                                    <input type="text" name="certName" placeholder="e.g., AWS Certified Solutions Architect">
+                                </div>
+                                <div class="form-group">
+                                    <label>Issuing Organization</label>
+                                    <input type="text" name="certOrg" placeholder="e.g., Amazon Web Services">
+                                </div>
+                                <div class="form-group">
+                                    <label>Date Obtained</label>
+                                    <input type="text" name="certDate" placeholder="e.g., June 2023">
+                                </div>
+                                <div class="form-group">
+                                    <label>Credential ID (optional)</label>
+                                    <input type="text" name="certId" placeholder="e.g., ABC123XYZ">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="add-entry-btn" onclick="addCertification()">
+                        <i class="fas fa-plus"></i> Add Another Certification
+                    </button>
+                </div>
+
+                <!-- Step 7: Achievements & Extras -->
+                <div class="form-step" id="step7">
+                    <div class="form-step-header">
+                        <div class="step-icon-large"><i class="fas fa-trophy"></i></div>
+                        <h2>Achievements & Extras</h2>
+                        <p>Highlight your achievements, hobbies, and interests.</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="achievements"><i class="fas fa-trophy"></i> Achievements & Awards</label>
+                            <textarea id="achievements" rows="4" placeholder="e.g., Won first place in National Hackathon 2023, Published research paper on ML in IEEE..."></textarea>
+                            <small class="form-hint">Each achievement on a new line</small>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="hobbies"><i class="fas fa-heart"></i> Hobbies & Interests</label>
+                            <textarea id="hobbies" rows="2" placeholder="e.g., Open source contributing, Tech blogging, Chess, Hiking..."></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="socialGithub"><i class="fab fa-github"></i> GitHub Profile</label>
+                            <input type="url" id="socialGithub" placeholder="e.g., https://github.com/johndoe">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="socialLinkedin"><i class="fab fa-linkedin"></i> LinkedIn Profile</label>
+                            <input type="url" id="socialLinkedin" placeholder="e.g., https://linkedin.com/in/johndoe">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="socialTwitter"><i class="fab fa-twitter"></i> Twitter / X Profile</label>
+                            <input type="url" id="socialTwitter" placeholder="e.g., https://twitter.com/johndoe">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-outline" id="prevBtn" onclick="changeStep(-1)" style="display:none">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeStep(1)">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button type="button" class="btn btn-primary btn-generate" id="generateBtn" onclick="generateResume()" style="display:none">
+                        <i class="fas fa-wand-magic-sparkles"></i> Generate Resume
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== PREVIEW SECTION ==================== -->
+    <section class="preview-section hidden" id="previewSection">
+        <div class="preview-container">
+            <!-- Controls -->
+            <div class="preview-controls">
+                <div class="template-selector">
+                    <h3><i class="fas fa-palette"></i> Choose Template</h3>
+                    <div class="template-options">
+                        <button class="template-btn active" data-template="modern" onclick="switchTemplate('modern')">
+                            <div class="template-preview modern-preview"></div>
+                            <span>Modern</span>
+                        </button>
+                        <button class="template-btn" data-template="classic" onclick="switchTemplate('classic')">
+                            <div class="template-preview classic-preview"></div>
+                            <span>Classic</span>
+                        </button>
+                        <button class="template-btn" data-template="minimal" onclick="switchTemplate('minimal')">
+                            <div class="template-preview minimal-preview"></div>
+                            <span>Minimal</span>
+                        </button>
+                        <button class="template-btn" data-template="creative" onclick="switchTemplate('creative')">
+                            <div class="template-preview creative-preview"></div>
+                            <span>Creative</span>
+                        </button>
+                        <button class="template-btn" data-template="executive" onclick="switchTemplate('executive')">
+                            <div class="template-preview executive-preview"></div>
+                            <span>Executive</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="color-picker-group">
+                    <h3><i class="fas fa-paint-brush"></i> Accent Color</h3>
+                    <div class="color-presets">
+                        <button class="color-preset active" data-color="#6c5ce7" onclick="changeAccentColor('#6c5ce7')" style="background:#6c5ce7"></button>
+                        <button class="color-preset" data-color="#e74c3c" onclick="changeAccentColor('#e74c3c')" style="background:#e74c3c"></button>
+                        <button class="color-preset" data-color="#2ecc71" onclick="changeAccentColor('#2ecc71')" style="background:#2ecc71"></button>
+                        <button class="color-preset" data-color="#3498db" onclick="changeAccentColor('#3498db')" style="background:#3498db"></button>
+                        <button class="color-preset" data-color="#f39c12" onclick="changeAccentColor('#f39c12')" style="background:#f39c12"></button>
+                        <button class="color-preset" data-color="#e84393" onclick="changeAccentColor('#e84393')" style="background:#e84393"></button>
+                        <input type="color" id="customColorPicker" value="#6c5ce7" onchange="changeAccentColor(this.value)" title="Pick custom color">
+                    </div>
+                </div>
+                <div class="preview-actions">
+                    <button class="btn btn-outline" onclick="showSection('builder')">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="btn btn-primary" id="downloadPdfBtn" onclick="downloadPDF()">
+                        <i class="fas fa-file-pdf"></i> PDF
+                    </button>
+                    <button class="btn btn-primary" onclick="downloadWord()" style="background:var(--accent-1); border-color:var(--accent-1)">
+                        <i class="fas fa-file-word"></i> Word
+                    </button>
+                    <button class="btn btn-accent" onclick="showSection('portfolio')">
+                        <i class="fas fa-globe"></i> Portfolio
+                    </button>
+                    <button class="btn btn-outline" onclick="printResume()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <button class="btn btn-outline" onclick="sharePortfolio()">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resume Preview Area -->
+            <div class="resume-preview-wrapper">
+                <div class="resume-preview" id="resumePreview">
+                    <!-- Resume content renders here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO SECTION ==================== -->
+    <section class="portfolio-section hidden" id="portfolioSection">
+        <div class="portfolio-page" id="portfolioPage">
+            <!-- Portfolio renders here dynamically -->
+        </div>
+        <div class="portfolio-nav-bar">
+            <button class="btn btn-outline" onclick="showSection('preview')">
+                <i class="fas fa-file-alt"></i> Back to Resume
+            </button>
+            <button class="btn btn-primary" onclick="downloadPDF()">
+                <i class="fas fa-file-pdf"></i> Download PDF
+            </button>
+            <button class="btn btn-primary" onclick="downloadWord()" style="background:var(--accent-1); border-color:var(--accent-1)">
+                <i class="fas fa-file-word"></i> Download Word
+            </button>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- AI Enhancement Modal -->
+    <div class="modal-overlay" id="aiModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-wand-magic-sparkles"></i> AI Enhancement</h3>
+                <button class="modal-close" onclick="closeAiModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="ai-loading" id="aiLoading">
+                    <div class="ai-spinner"></div>
+                    <p>AI is enhancing your text...</p>
+                </div>
+                <div class="ai-result" id="aiResult" style="display:none">
+                    <label>Original:</label>
+                    <div class="ai-text-box" id="aiOriginal"></div>
+                    <label>AI Enhanced:</label>
+                    <div class="ai-text-box enhanced" id="aiEnhanced"></div>
+                    <div class="ai-actions">
+                        <button class="btn btn-outline" onclick="closeAiModal()">Keep Original</button>
+                        <button class="btn btn-primary" onclick="applyAiSuggestion()">
+                            <i class="fas fa-check"></i> Apply Enhancement
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Generating your resume...</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
