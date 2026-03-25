@@ -12,10 +12,7 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
     <canvas id="particleCanvas"></canvas>
-
-    
     <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a href="#" class="nav-logo" id="navLogo">
@@ -63,10 +60,7 @@
             </button>
         </div>
     </nav>
-
-    
     <section class="landing-section" id="landingSection">
-        
         <div class="hero">
             <div class="hero-content">
                 <div class="hero-badge">
@@ -125,8 +119,6 @@
                 </div>
             </div>
         </div>
-
-        
         <div class="features" id="features">
             <div class="section-header">
                 <span class="section-badge">Features</span>
@@ -181,8 +173,6 @@
                 </div>
             </div>
         </div>
-
-        
         <div class="how-it-works" id="how-it-works">
             <div class="section-header">
                 <span class="section-badge">Process</span>
@@ -212,8 +202,6 @@
                 </div>
             </div>
         </div>
-
-        
         <div class="features" id="why-us" style="background: var(--bg-card); padding: 5rem 0; margin-top: 5rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
             <div class="section-header">
                 <span class="section-badge">Solutions</span>
@@ -238,10 +226,6 @@
                 </div>
             </div>
         </div>
-
-        
-
-        
         <div class="cta-section">
             <div class="cta-content">
                 <h2>Ready to Build Your <span class="gradient-text">Dream Resume</span>?</h2>
@@ -251,8 +235,6 @@
                 </button>
             </div>
         </div>
-        
-        
         <footer class="landing-footer">
             <div class="footer-content">
                 <div class="footer-brand">
@@ -263,7 +245,6 @@
                     <h3>Let's Connect</h3>
                     <p>Send me a message directly to my email:</p>
                     <form action="https://formsubmit.co/krishnavenimitukula6@gmail.com" method="POST" class="contact-form">
-                        
                         <input type="hidden" name="_captcha" value="false">
                         <input type="hidden" name="_subject" value="New Message from Resume Builder Portfolio!">
                         <input type="hidden" name="_template" value="table">
@@ -282,11 +263,8 @@
             </div>
         </footer>
     </section>
-
-    
     <section class="builder-section hidden" id="builderSection">
         <div class="builder-container">
-            
             <div class="progress-bar-container">
                 <div class="progress-bar">
                     <div class="progress-fill" id="progressFill" style="width: 14.28%"></div>
@@ -301,10 +279,7 @@
                     <div class="progress-step" data-step="7"><span>7</span><small>Extras</small></div>
                 </div>
             </div>
-
-            
             <form id="resumeForm" onsubmit="return false;">
-                
                 <div class="form-step active" id="step1">
                     <div class="form-step-header">
                         <div class="step-icon-large"><i class="fas fa-user"></i></div>
@@ -312,7 +287,6 @@
                         <p>Let's start with the basics. Tell us about yourself.</p>
                     </div>
                     <div class="form-grid">
-                        
                         <div class="form-group full-width import-resume-card" id="importResumeCard">
                             <label><i class="fas fa-file-upload"></i> Import Your Existing Resume <span style="font-weight:400; font-size:0.82rem; color:var(--text-muted);">(optional — auto-fills the form)</span></label>
                             <div class="import-drop-area" id="importDropArea" onclick="document.getElementById('importResumeFile').click()" ondragover="event.preventDefault(); this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleImportDrop(event)">
@@ -323,7 +297,6 @@
                             </div>
                             <div id="importStatus" style="display:none; margin-top:0.75rem; padding:0.75rem 1rem; background:rgba(108,92,231,0.1); border-radius:var(--radius-md); color:var(--accent-1); font-size:0.9rem; font-weight:500;"></div>
                         </div>
-                        
                         <div class="form-group full-width">
                             <label><i class="fas fa-camera"></i> Profile Photo (optional)</label>
                             <div class="photo-upload-area" id="photoUploadArea">
@@ -370,8 +343,6 @@
                         </div>
                     </div>
                 </div>
-
-                
                 <div class="form-step" id="step2">
                     <div class="form-step-header">
                         <div class="step-icon-large"><i class="fas fa-graduation-cap"></i></div>
@@ -414,8 +385,6 @@
                         <i class="fas fa-plus"></i> Add Another Education
                     </button>
                 </div>
-
-                
                 <div class="form-step" id="step3">
                     <div class="form-step-header">
                         <div class="step-icon-large"><i class="fas fa-code"></i></div>
@@ -443,8 +412,6 @@
                         </div>
                     </div>
                 </div>
-
-                
                 <div class="form-step" id="step4">
                     <div class="form-step-header">
                         <div class="step-icon-large"><i class="fas fa-briefcase"></i></div>
@@ -490,8 +457,6 @@
                         <i class="fas fa-plus"></i> Add Another Experience
                     </button>
                 </div>
-
-                
                 <div class="form-step" id="step5">
                     <div class="form-step-header">
                         <div class="step-icon-large"><i class="fas fa-diagram-project"></i></div>
@@ -537,8 +502,6 @@
                         <i class="fas fa-plus"></i> Add Another Project
                     </button>
                 </div>
-
-                
                 <div class="form-step" id="step6">
                     <div class="form-step-header">
                         <div class="step-icon-large"><i class="fas fa-certificate"></i></div>
@@ -577,8 +540,6 @@
                         <i class="fas fa-plus"></i> Add Another Certification
                     </button>
                 </div>
-
-                
                 <div class="form-step" id="step7">
                     <div class="form-step-header">
                         <div class="step-icon-large"><i class="fas fa-trophy"></i></div>
@@ -609,8 +570,6 @@
                         </div>
                     </div>
                 </div>
-
-                
                 <div class="form-navigation">
                     <button type="button" class="btn btn-outline" id="prevBtn" onclick="changeStep(-1)" style="display:none">
                         <i class="fas fa-arrow-left"></i> Previous
@@ -625,11 +584,8 @@
             </form>
         </div>
     </section>
-
-    
     <section class="preview-section hidden" id="previewSection">
         <div class="preview-container">
-            
             <div class="preview-controls">
                 <div class="template-selector">
                     <h3><i class="fas fa-palette"></i> Choose Template</h3>
@@ -685,20 +641,14 @@
                     </button>
                 </div>
             </div>
-
-            
             <div class="resume-preview-wrapper">
                 <div class="resume-preview" id="resumePreview">
-                    
                 </div>
             </div>
         </div>
     </section>
-
-    
     <section class="portfolio-section hidden" id="portfolioSection">
         <div class="portfolio-page" id="portfolioPage">
-            
         </div>
         <div class="portfolio-nav-bar">
             <button class="btn btn-outline" onclick="showSection('preview')">
@@ -712,11 +662,7 @@
             </button>
         </div>
     </section>
-
-    
     <div class="toast-container" id="toastContainer"></div>
-
-    
     <div class="modal-overlay" id="loginModal">
         <div class="modal-content" style="max-width: 400px; padding: 2.5rem; text-align: center;">
             <button class="modal-close" onclick="closeLoginModal()"><i class="fas fa-times"></i></button>
@@ -746,8 +692,6 @@
             </p>
         </div>
     </div>
-
-    
     <div class="modal-overlay" id="billingModal">
         <div class="modal-content" style="max-width: 500px; padding: 2.5rem;">
             <button class="modal-close" onclick="closeBillingModal()"><i class="fas fa-times"></i></button>
@@ -767,8 +711,6 @@
             </div>
         </div>
     </div>
-
-    
     <div class="modal-overlay" id="projectsModal">
         <div class="modal-content" style="max-width: 600px; padding: 2.5rem;">
             <button class="modal-close" onclick="closeProjectsModal()"><i class="fas fa-times"></i></button>
@@ -789,8 +731,6 @@
             <button class="btn btn-outline" style="width:100%; margin-top:1.5rem; justify-content:center; border-style:dashed; opacity:0.7;" onclick="showToast('Upgrade to Pro to create multiple resumes!');"><i class="fas fa-plus"></i> Create New Resume</button>
         </div>
     </div>
-
-    
     <div class="modal-overlay" id="settingsModal">
         <div class="modal-content" style="max-width: 500px; padding: 2.5rem;">
             <button class="modal-close" onclick="closeSettingsModal()"><i class="fas fa-times"></i></button>
@@ -807,8 +747,6 @@
             </div>
         </div>
     </div>
-
-    
     <div class="modal-overlay" id="upgradeModal">
         <div class="modal-content" style="max-width: 600px; padding: 2.5rem; text-align:center;">
             <button class="modal-close" onclick="closeUpgradeModal()"><i class="fas fa-times"></i></button>
@@ -830,8 +768,6 @@
             <button class="btn btn-primary" style="width:100%; padding:1rem; font-size:1.1rem;"><i class="fas fa-credit-card"></i> Purchase Pro ($10/month)</button>
         </div>
     </div>
-
-    
     <div class="modal-overlay" id="aiModal">
         <div class="modal">
             <div class="modal-header">
@@ -858,8 +794,6 @@
             </div>
         </div>
     </div>
-
-    
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-content">
             <div class="loading-spinner"></div>

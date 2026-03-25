@@ -334,7 +334,7 @@ function createProjEntryHTML(idx) {
         <div class="form-grid">
             <div class="form-group"><label>Project Name</label><input type="text" name="projName" placeholder="e.g., E-commerce Platform"></div>
             <div class="form-group"><label>Technologies Used</label><input type="text" name="projTech" placeholder="e.g., React, Node.js, MongoDB"></div>
-            <div class="form-group"><label>Project Link</label><input type="url" name="projLink" placeholder="e.g., https:
+            <div class="form-group"><label>Project Link</label><input type="url" name="projLink" placeholder="e.g., https://github.com/yourproject"></div>
             <div class="form-group"><label>Duration</label><input type="text" name="projDuration" placeholder="e.g., Mar 2023 - Jun 2023"></div>
             <div class="form-group full-width"><label>Description</label><textarea name="projDescription" rows="3" placeholder="Describe the project..."></textarea>
             <button type="button" class="ai-suggest-btn" onclick="aiEnhanceEntry(this, 'projDescription')"><i class="fas fa-wand-magic-sparkles"></i> AI Enhance</button></div>
@@ -964,12 +964,12 @@ function downloadPDF() {
 
     const filename = `${resumeData.fullName || 'Resume'}_Resume.pdf`;
     const opt = {
-        margin: [10, 10, 10, 10],
+        margin: [10, 10, 10, 10], // Top, Right, Bottom, Left margins (in mm)
         filename: filename,
         image: { type: 'jpeg', quality: 1.0 },
         html2canvas: { scale: 3, useCORS: true, letterRendering: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        pagebreak: { mode: 'css', before: '.resume-section' }
+        pagebreak: { mode: 'css', before: '.resume-section' } // Prevent cutting sections
     };
     html2pdf().set(opt).from(element).toPdf().get('pdf').then(function (pdf) {
         const blob = pdf.output('blob');
@@ -994,7 +994,7 @@ function downloadWord() {
     showToast(`Downloading Word Document... (Credits left: ${freeCredits})`);
     
     const filename = `${resumeData.fullName || 'Resume'}_Resume.doc`;
-    const preHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http:
+    const preHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Resume</title></head><body>";
     const postHtml = "</body></html>";
     const html = preHtml + element.innerHTML + postHtml;
 
@@ -1158,7 +1158,7 @@ function getSkillLevel(skill) {
     for (let i = 0; i < skill.length; i++) {
         hash = skill.charCodeAt(i) + ((hash << 5) - hash);
     }
-    return 65 + Math.abs(hash % 30);
+    return 65 + Math.abs(hash % 30); // Range: 65-95%
 }
 function printResume() {
     const previewSection = document.getElementById('previewSection');
