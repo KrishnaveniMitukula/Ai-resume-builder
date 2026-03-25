@@ -11,6 +11,7 @@ A professional, client-side web application I built to quickly generate high-qua
 - **Privacy First:** Client-side generation means your personal data never leaves your browser.
 - **Save to PDF/Word:** Export directly to standard professional formats flawlessly with standard A4 rendering.
 - **Projects Dashboard:** A custom UI allowing you to save variations of your resume safely in your browser.
+- **Serverless Contact Form:** Uses FormSubmit to securely process and forward "Let's Connect" messages directly to email without requiring any backend architecture.
 
 ## Tech Stack
 Built entirely with core web technologies for maximum performance and portability:
