@@ -8,16 +8,25 @@ A modern, AI-powered web application that helps you create professional resumes 
 
 ---
 
-## ✨ Features
+## ✨ Core Features
 
-- 🎨 **Modern Landing Page** — Stunning dark theme with particle animations, glassmorphism, and gradient effects
-- 📝 **7-Step Form Builder** — Guided step-by-step form for Personal Info, Education, Skills, Experience, Projects, Certifications & Achievements
-- 📄 **5 Resume Templates** — Modern, Classic, Minimal, Creative, and Executive designs
-- 🤖 **AI Text Enhancement** — Smart suggestions that transform casual text into professional resume language
-- 📥 **PDF Download** — One-click high-quality PDF generation (A4 format)
-- 🌐 **Portfolio Generator** — Auto-creates a personal portfolio webpage from the same data
-- 📱 **Fully Responsive** — Works perfectly on desktop, tablet, and mobile
-- ⚡ **No Backend Required** — Runs entirely in the browser, no server needed
+- 🎨 **Modern Landing Page** — Stunning dark theme with particle animations, glassmorphism, and gradient effects.
+- 📝 **7-Step Form Builder** — Guided step-by-step form for Personal Info, Education, Skills, Experience, Projects, Certifications & Achievements.
+- 📄 **5 Resume Templates** — Modern, Classic, Minimal, Creative, and Executive designs.
+- 🤖 **AI Text Enhancement** — Smart suggestions that transform casual text into professional resume language locally, without API keys.
+- 📥 **PDF & Word Export** — One-click high-quality PDF generation and MS Word (.doc) export.
+- 🌐 **Portfolio Generator** — Auto-creates a personal scrolling portfolio webpage from the same data.
+
+## 🚀 Advanced Enhancements
+- 🌙 **Light/Dark Theme** — Toggle between a glowing dark mode and clean light professional mode.
+- 💾 **Auto-Save Progress** — Uses `localStorage` so you never lose your typed data on refresh.
+- 🖼️ **Profile Photo Upload** — Easily add a circular avatar to your resume and portfolio.
+- 🎨 **Custom Color Picker** — Dynamically change the accent colors of your resume templates.
+- 🔗 **Shareable Link** — Generate a compressed URL to share your portfolio instantly.
+- 🖨️ **Print-Friendly Mode** — Cleans the UI automatically when you decide to print physical copies.
+- 📊 **Visual Skill Bars** — Automatically generates progress bars for your technical skills.
+- 📧 **Working Contact Form** — Allows visitors to email you directly from your generated portfolio.
+- ⚡ **100% Client-Side** — Runs entirely in the browser with complete privacy. No backend required!
 
 ---
 
