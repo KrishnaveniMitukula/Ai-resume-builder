@@ -34,6 +34,30 @@
             <button class="nav-cta" id="getStartedNav" onclick="requireLogin()">
                 Get Started <i class="fas fa-arrow-right"></i>
             </button>
+            <div class="user-menu" id="userMenu" style="display:none; position:relative; margin-left:1rem;">
+                <button class="user-btn" onclick="toggleUserDropdown()" style="background:var(--bg-card); border:1px solid var(--border-color); color:var(--text-primary); padding:0.4rem 1rem 0.4rem 0.4rem; border-radius:var(--radius-full); cursor:pointer; display:flex; align-items:center; gap:0.6rem; font-weight:500;">
+                    <div id="navInitials" style="width:32px; height:32px; border-radius:50%; background:var(--accent-1); color:white; display:flex; justify-content:center; align-items:center; font-weight:700; font-size:0.9rem;">KM</div>
+                    <span id="navFullName" style="font-size:0.9rem;">Krishnaveni Mitukula</span> <i class="fas fa-chevron-down" style="font-size:0.8rem; margin-left:0.2rem; color:var(--text-muted);"></i>
+                </button>
+                <div class="user-dropdown" id="userDropdown" style="display:none; position:absolute; top:120%; right:0; background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:0.5rem; min-width:260px; box-shadow:0 10px 30px rgba(0,0,0,0.5); z-index:100; flex-direction:column; gap:0.2rem;">
+                    <div style="padding: 1rem; border-bottom: 1px solid var(--border-color); margin-bottom: 0.5rem;">
+                        <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary);" id="dropFullName">Krishnaveni Mitukula</div>
+                        <div style="font-size: 0.82rem; color: var(--text-muted);" id="dropEmail">krishnavenimitukula@gmail.com</div>
+                    </div>
+                    
+                    <a href="#" onclick="openProjectsModal(); toggleUserDropdown();" style="color:var(--text-primary); text-decoration:none; padding:0.8rem 1rem; border-radius:var(--radius-md); display:flex; align-items:center; gap:0.8rem; transition:0.2s;"><i class="fas fa-hammer" style="width:16px;"></i> Projects</a>
+                    <a href="#" onclick="openBillingModal(); toggleUserDropdown();" style="color:var(--text-primary); text-decoration:none; padding:0.8rem 1rem; border-radius:var(--radius-md); display:flex; align-items:center; gap:0.8rem; transition:0.2s; justify-content:space-between;">
+                        <span style="display:flex; align-items:center; gap:0.8rem;"><i class="fas fa-receipt" style="width:16px;"></i> Usage & billing</span>
+                        <span style="background:var(--accent-1); color:white; font-size:0.7rem; padding:0.1rem 0.4rem; border-radius:10px;" id="creditBadge">3 Credits</span>
+                    </a>
+                    <a href="#" onclick="openSettingsModal(); toggleUserDropdown();" style="color:var(--text-primary); text-decoration:none; padding:0.8rem 1rem; border-radius:var(--radius-md); display:flex; align-items:center; gap:0.8rem; transition:0.2s;"><i class="fas fa-cog" style="width:16px;"></i> Team settings</a>
+                    
+                    <div style="height:1px; background:var(--border-color); margin:0.3rem 0;"></div>
+                    
+                    <a href="#" onclick="openUpgradeModal(); toggleUserDropdown();" style="color:#ffffff; text-decoration:none; padding:0.8rem 1rem; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; gap:0.5rem; transition:0.2s; background:var(--accent-1); font-weight:600; margin:0.4rem 0;"><i class="fas fa-rocket"></i> Upgrade</a>
+                    <a href="#" onclick="handleSignOut();" style="color:var(--text-muted); text-decoration:none; padding:0.8rem 1rem; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; transition:0.2s; font-size:0.9rem;">Sign Out</a>
+                </div>
+            </div>
             <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
                 <span></span><span></span><span></span>
             </button>
@@ -227,6 +251,36 @@
                 </button>
             </div>
         </div>
+        
+        <!-- Footer / Contact -->
+        <footer class="landing-footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h2 class="gradient-text"><i class="fas fa-file-contract"></i> AI Resume Builder</h2>
+                    <p>Building professional resumes, smarter and faster.</p>
+                </div>
+                <div class="footer-connect">
+                    <h3>Let's Connect</h3>
+                    <p>Send me a message directly to my email:</p>
+                    <form action="https://formsubmit.co/krishnavenimitukula6@gmail.com" method="POST" class="contact-form">
+                        <!-- Formsubmit.co config logic -->
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_subject" value="New Message from Resume Builder Portfolio!">
+                        <input type="hidden" name="_template" value="table">
+                        
+                        <div class="form-row">
+                            <input type="text" name="name" placeholder="Your Name" required class="contact-input">
+                            <input type="email" name="email" placeholder="Your Email" required class="contact-input">
+                        </div>
+                        <textarea name="message" placeholder="Your Message..." required class="contact-textarea"></textarea>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: var(--radius-md);"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2026 AI Resume & Portfolio Builder. All Rights Reserved.</p>
+            </div>
+        </footer>
     </section>
 
     <!-- ==================== BUILDER SECTION ==================== -->
@@ -258,6 +312,18 @@
                         <p>Let's start with the basics. Tell us about yourself.</p>
                     </div>
                     <div class="form-grid">
+                        <!-- Import Existing Resume -->
+                        <div class="form-group full-width import-resume-card" id="importResumeCard">
+                            <label><i class="fas fa-file-upload"></i> Import Your Existing Resume <span style="font-weight:400; font-size:0.82rem; color:var(--text-muted);">(optional — auto-fills the form)</span></label>
+                            <div class="import-drop-area" id="importDropArea" onclick="document.getElementById('importResumeFile').click()" ondragover="event.preventDefault(); this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleImportDrop(event)">
+                                <div id="importIcon"><i class="fas fa-cloud-upload-alt" style="font-size:2rem; color:var(--accent-1);"></i></div>
+                                <p style="margin:0.5rem 0 0.2rem; font-weight:600;">Drop your old resume here</p>
+                                <small style="color:var(--text-muted);">PDF or TXT • We'll extract your info automatically</small>
+                                <input type="file" id="importResumeFile" accept=".pdf,.txt" hidden onchange="handleResumeImport(event)">
+                            </div>
+                            <div id="importStatus" style="display:none; margin-top:0.75rem; padding:0.75rem 1rem; background:rgba(108,92,231,0.1); border-radius:var(--radius-md); color:var(--accent-1); font-size:0.9rem; font-weight:500;"></div>
+                        </div>
+                        <!-- Profile Photo (existing) -->
                         <div class="form-group full-width">
                             <label><i class="fas fa-camera"></i> Profile Photo (optional)</label>
                             <div class="photo-upload-area" id="photoUploadArea">
@@ -568,25 +634,21 @@
                 <div class="template-selector">
                     <h3><i class="fas fa-palette"></i> Choose Template</h3>
                     <div class="template-options">
-                        <button class="template-btn active" data-template="modern" onclick="switchTemplate('modern')">
-                            <div class="template-preview modern-preview"></div>
-                            <span>Modern</span>
+                        <button class="template-btn active" data-template="ats-clean" onclick="switchTemplate('ats-clean')">
+                            <div class="template-preview ats-clean-preview"></div>
+                            <span>ATS Clean <span class="ats-badge">ATS✓</span></span>
                         </button>
-                        <button class="template-btn" data-template="classic" onclick="switchTemplate('classic')">
-                            <div class="template-preview classic-preview"></div>
-                            <span>Classic</span>
+                        <button class="template-btn" data-template="ats-pro" onclick="switchTemplate('ats-pro')">
+                            <div class="template-preview ats-pro-preview"></div>
+                            <span>ATS Pro <span class="ats-badge">ATS✓</span></span>
                         </button>
-                        <button class="template-btn" data-template="minimal" onclick="switchTemplate('minimal')">
-                            <div class="template-preview minimal-preview"></div>
-                            <span>Minimal</span>
+                        <button class="template-btn" data-template="zen" onclick="switchTemplate('zen')">
+                            <div class="template-preview zen-preview"></div>
+                            <span>Zen Minimal</span>
                         </button>
-                        <button class="template-btn" data-template="creative" onclick="switchTemplate('creative')">
-                            <div class="template-preview creative-preview"></div>
-                            <span>Creative</span>
-                        </button>
-                        <button class="template-btn" data-template="executive" onclick="switchTemplate('executive')">
-                            <div class="template-preview executive-preview"></div>
-                            <span>Executive</span>
+                        <button class="template-btn" data-template="neon" onclick="switchTemplate('neon')">
+                            <div class="template-preview neon-preview"></div>
+                            <span>Neon Colorful</span>
                         </button>
                     </div>
                 </div>
@@ -659,11 +721,15 @@
         <div class="modal-content" style="max-width: 400px; padding: 2.5rem; text-align: center;">
             <button class="modal-close" onclick="closeLoginModal()"><i class="fas fa-times"></i></button>
             <div class="modal-icon" style="margin: 0 auto 1.5rem; width:60px; height:60px; background:var(--bg-card); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--accent-1); font-size:1.5rem;"><i class="fas fa-lock"></i></div>
-            <h2 style="margin-bottom: 0.5rem;">Welcome Back</h2>
-            <p style="color:var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Please log in to continue building your resume and portfolio.</p>
+            <h2 style="margin-bottom: 0.5rem;" id="loginTitle">Welcome Back</h2>
+            <p style="color:var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;" id="loginSubtitle">Please log in to continue building your resume and portfolio.</p>
             
             <form onsubmit="handleLogin(event)" style="text-align: left;">
-                <div class="form-group">
+                <div class="form-group" id="nameGroup" style="display:none;">
+                    <label>Full Name</label>
+                    <input type="text" id="loginName" placeholder="e.g. Krishnaveni Mitukula" style="width:100%; border-radius:var(--radius-md); padding:0.85rem 1rem; background:var(--bg-card); border:1.5px solid var(--border-color); color:var(--text-primary); margin-top:0.4rem;">
+                </div>
+                <div class="form-group" style="margin-top: 1rem;">
                     <label>Email Address</label>
                     <input type="email" id="loginEmail" placeholder="you@example.com" required style="width:100%; border-radius:var(--radius-md); padding:0.85rem 1rem; background:var(--bg-card); border:1.5px solid var(--border-color); color:var(--text-primary); margin-top:0.4rem;">
                 </div>
@@ -671,13 +737,97 @@
                     <label>Password</label>
                     <input type="password" id="loginPassword" placeholder="••••••••" required style="width:100%; border-radius:var(--radius-md); padding:0.85rem 1rem; background:var(--bg-card); border:1.5px solid var(--border-color); color:var(--text-primary); margin-top:0.4rem;">
                 </div>
-                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:1.5rem;">
-                    <i class="fas fa-sign-in-alt"></i> Sign In to Continue
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:1.5rem;" id="loginSubmitBtn">
+                    <i class="fas fa-sign-in-alt" id="loginBtnIcon"></i> <span id="loginBtnText">Sign In to Continue</span>
                 </button>
             </form>
-            <p style="margin-top: 1.5rem; font-size: 0.85rem; color:var(--text-muted);">
-                Don't have an account? <span style="color:var(--accent-1); cursor:pointer;">Sign up for free</span>
+            <p style="margin-top: 1.5rem; font-size: 0.85rem; color:var(--text-muted);" id="loginToggleText">
+                Don't have an account? <span style="color:var(--accent-1); cursor:pointer;" onclick="toggleSignUpMode()">Sign up for free</span>
             </p>
+        </div>
+    </div>
+
+    <!-- ==================== UPGRADE & SETTINGS MODALS ==================== -->
+    <div class="modal-overlay" id="billingModal">
+        <div class="modal-content" style="max-width: 500px; padding: 2.5rem;">
+            <button class="modal-close" onclick="closeBillingModal()"><i class="fas fa-times"></i></button>
+            <h2 style="margin-bottom: 0.5rem;"><i class="fas fa-receipt" style="color:var(--accent-1);"></i> Usage & billing</h2>
+            <p style="color:var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Review your current resource limits.</p>
+            
+            <div style="background:var(--bg-document); padding:1.5rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:1rem;">
+                    <h3 style="font-size:1.1rem;">Free Tier PDF Generation</h3>
+                    <span style="font-weight:700;" id="billingUsageText">0 / 3</span>
+                </div>
+                <div style="width:100%; height:12px; background:var(--border-color); border-radius:8px; overflow:hidden;">
+                    <div id="billingProgressBar" style="width:0%; height:100%; background:var(--accent-1); border-radius:8px;"></div>
+                </div>
+                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:1rem;">You have <strong id="creditsRemainingText">3 credits</strong> remaining for premium PDF exports.</p>
+                <button class="btn btn-primary" style="width:100%; margin-top:1.5rem;" onclick="openUpgradeModal(); closeBillingModal();"><i class="fas fa-rocket"></i> Upgrade to Pro</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Dashboard -->
+    <div class="modal-overlay" id="projectsModal">
+        <div class="modal-content" style="max-width: 600px; padding: 2.5rem;">
+            <button class="modal-close" onclick="closeProjectsModal()"><i class="fas fa-times"></i></button>
+            <h2 style="margin-bottom: 0.5rem;"><i class="fas fa-folder-open" style="color:var(--accent-1);"></i> Your Projects</h2>
+            <p style="color:var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Manage your resumes and portfolios.</p>
+            
+            <div style="background:var(--bg-document); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <h3 style="font-size:1.1rem; margin-bottom:0.2rem;" id="projectTitleDisplay">Main Resume</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem;" id="projectDateDisplay">Last edited: Just now</p>
+                </div>
+                <div style="display:flex; gap:0.5rem;">
+                    <button class="btn btn-outline" onclick="closeProjectsModal(); showSection('builder');"><i class="fas fa-edit"></i> Edit</button>
+                    <button class="btn btn-primary" onclick="closeProjectsModal(); showSection('preview');"><i class="fas fa-eye"></i> View</button>
+                </div>
+            </div>
+            
+            <button class="btn btn-outline" style="width:100%; margin-top:1.5rem; justify-content:center; border-style:dashed; opacity:0.7;" onclick="showToast('Upgrade to Pro to create multiple resumes!');"><i class="fas fa-plus"></i> Create New Resume</button>
+        </div>
+    </div>
+
+    <!-- Settings (Team Settings) -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content" style="max-width: 500px; padding: 2.5rem;">
+            <button class="modal-close" onclick="closeSettingsModal()"><i class="fas fa-times"></i></button>
+            <h2 style="margin-bottom: 0.5rem;">Team settings</h2>
+            <p style="color:var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Manage your project configuration.</p>
+            
+            <div style="background:var(--bg-document); padding:1.5rem; border-radius:var(--radius-md); border:1px solid var(--border-color); margin-bottom:1.5rem;">
+                <h3 style="margin-bottom:0.5rem; font-size:1.1rem;">Danger Zone</h3>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">Irreversible and destructive actions.</p>
+                <button class="btn" style="background:transparent; border:1px solid #e74c3c; color:#e74c3c; width:100%; justify-content:center;" onclick="clearAllData()"><i class="fas fa-trash"></i> Delete project data</button>
+            </div>
+            <div style="text-align:right;">
+                <button class="btn btn-primary" onclick="closeSettingsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upgrade Modal -->
+    <div class="modal-overlay" id="upgradeModal">
+        <div class="modal-content" style="max-width: 600px; padding: 2.5rem; text-align:center;">
+            <button class="modal-close" onclick="closeUpgradeModal()"><i class="fas fa-times"></i></button>
+            <i class="fas fa-crown" style="font-size:3rem; color:#f1c40f; margin-bottom:1rem;"></i>
+            <h2 style="margin-bottom: 0.5rem; font-size:2rem;">Unlock Pro Features</h2>
+            <p style="color:var(--text-muted); margin-bottom: 2rem; font-size: 1rem;">Take your career to the next level with our unlimited features.</p>
+            
+            <div style="display:flex; gap:1.5rem; text-align:left; margin-bottom:2rem;">
+                <div style="flex:1; background:var(--bg-document); border:1px solid var(--border-color); padding:1.5rem; border-radius:var(--radius-md);">
+                    <h3 style="margin-bottom:1rem;"><i class="fas fa-check-circle" style="color:var(--accent-1);"></i> Unlimited PDFs</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Download as many resumes and portfolios as you need securely.</p>
+                </div>
+                <div style="flex:1; background:var(--bg-document); border:1px solid var(--border-color); padding:1.5rem; border-radius:var(--radius-md);">
+                    <h3 style="margin-bottom:1rem;"><i class="fas fa-check-circle" style="color:var(--accent-1);"></i> AI Generation</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Get access to the most powerful LLM tools perfectly integrated.</p>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" style="width:100%; padding:1rem; font-size:1.1rem;"><i class="fas fa-credit-card"></i> Purchase Pro ($10/month)</button>
         </div>
     </div>
 

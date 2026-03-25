@@ -7,8 +7,37 @@ let aiTargetField = null;
 let profilePhotoData = null;
 let accentColor = '#6c5ce7';
 let isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+let userName = localStorage.getItem('userName') || 'Demo User';
+let userEmail = localStorage.getItem('userEmail') || 'user@example.com';
+let freeCredits = parseInt(localStorage.getItem('freeCredits') || '3');
 
-// ==================== LOGIN LOGIC ====================
+// ==================== LOGIN & ACCOUNT LOGIC ====================
+function updateNavUI() {
+    const getStartedBtn = document.getElementById('getStartedNav');
+    const heroStartBtn = document.getElementById('heroStartBtn');
+    const userMenu = document.getElementById('userMenu');
+    
+    // Update User Info
+    const initialsMatch = userName.match(/\b\w/g) || [];
+    const initials = ((initialsMatch.shift() || '') + (initialsMatch.pop() || '')).toUpperCase();
+    
+    document.getElementById('navInitials').innerText = initials;
+    document.getElementById('navFullName').innerText = userName;
+    document.getElementById('dropFullName').innerText = userName;
+    document.getElementById('dropEmail').innerText = userEmail;
+    
+    updateBillingUI();
+    
+    if (isLoggedIn) {
+        if (getStartedBtn) getStartedBtn.style.display = 'none';
+        if (userMenu) userMenu.style.display = 'block';
+        if (heroStartBtn) heroStartBtn.innerHTML = '<i class="fas fa-rocket"></i> Go to Dashboard';
+    } else {
+        if (getStartedBtn) getStartedBtn.style.display = 'block';
+        if (userMenu) userMenu.style.display = 'none';
+        if (heroStartBtn) heroStartBtn.innerHTML = '<i class="fas fa-rocket"></i> Start Building Free';
+    }
+}
 function requireLogin() {
     if (isLoggedIn) {
         showSection('builder');
@@ -21,13 +50,73 @@ function closeLoginModal() {
     document.getElementById('loginModal').classList.remove('active');
 }
 
+let isSignUpMode = false;
+function toggleSignUpMode() {
+    isSignUpMode = !isSignUpMode;
+    const title = document.getElementById('loginTitle');
+    const sub = document.getElementById('loginSubtitle');
+    const btnText = document.getElementById('loginBtnText');
+    const btnIcon = document.getElementById('loginBtnIcon');
+    const toggleText = document.getElementById('loginToggleText');
+    
+    if (isSignUpMode) {
+        title.innerText = "Create an Account";
+        sub.innerText = "Sign up for free to save your resume progress.";
+        btnText.innerText = "Create Free Account";
+        btnIcon.className = "fas fa-user-plus";
+        document.getElementById('nameGroup').style.display = 'block';
+        toggleText.innerHTML = 'Already have an account? <span style="color:var(--accent-1); cursor:pointer;" onclick="toggleSignUpMode()">Log in</span>';
+    } else {
+        title.innerText = "Welcome Back";
+        sub.innerText = "Please log in to continue building your resume and portfolio.";
+        btnText.innerText = "Sign In to Continue";
+        btnIcon.className = "fas fa-sign-in-alt";
+        document.getElementById('nameGroup').style.display = 'none';
+        toggleText.innerHTML = "Don't have an account? <span style='color:var(--accent-1); cursor:pointer;' onclick='toggleSignUpMode()'>Sign up for free</span>";
+    }
+}
+
 function handleLogin(e) {
     e.preventDefault();
+    if(isSignUpMode) {
+        userName = document.getElementById('loginName').value || 'User';
+        localStorage.setItem('userName', userName);
+        localStorage.setItem('freeCredits', '3');
+        freeCredits = 3;
+    }
+    userEmail = document.getElementById('loginEmail').value;
+    localStorage.setItem('userEmail', userEmail);
+    
     isLoggedIn = true;
     localStorage.setItem('isLoggedIn', 'true');
     closeLoginModal();
-    showToast('Login successful!');
+    updateNavUI();
+    showToast(isSignUpMode ? 'Account created successfully!' : 'Login successful!');
     showSection('builder');
+}
+
+function toggleUserDropdown() {
+    const dropdown = document.getElementById('userDropdown');
+    if (!dropdown) return;
+    dropdown.style.display = dropdown.style.display === 'flex' ? 'none' : 'flex';
+}
+
+document.addEventListener('click', function(e) {
+    const userMenu = document.getElementById('userMenu');
+    const dropdown = document.getElementById('userDropdown');
+    if (userMenu && dropdown && !userMenu.contains(e.target)) {
+        dropdown.style.display = 'none';
+    }
+});
+
+function handleSignOut() {
+    isLoggedIn = false;
+    localStorage.removeItem('isLoggedIn');
+    const dropdown = document.getElementById('userDropdown');
+    if (dropdown) dropdown.style.display = 'none';
+    updateNavUI();
+    showSection('landing');
+    showToast('Signed out successfully.');
 }
 
 // ==================== PARTICLES ====================
@@ -356,12 +445,16 @@ function switchTemplate(template) {
 function renderResume() {
     const d = resumeData;
     const preview = document.getElementById('resumePreview');
-    if (currentTemplate === 'creative') {
-        preview.innerHTML = renderCreativeTemplate(d);
-    } else if (currentTemplate === 'executive') {
-        preview.innerHTML = renderExecutiveTemplate(d);
+    if (currentTemplate === 'zen') {
+        preview.innerHTML = renderZenTemplate(d);
+    } else if (currentTemplate === 'neon') {
+        preview.innerHTML = renderNeonTemplate(d);
+    } else if (currentTemplate === 'ats-clean') {
+        preview.innerHTML = renderAtsCleanTemplate(d);
+    } else if (currentTemplate === 'ats-pro') {
+        preview.innerHTML = renderAtsProTemplate(d);
     } else {
-        preview.innerHTML = renderStandardTemplate(d, currentTemplate);
+        preview.innerHTML = renderZenTemplate(d);
     }
     preview.className = `resume-preview resume-${currentTemplate}`;
 }
@@ -375,113 +468,371 @@ function renderContactRow(d) {
     return items.join('');
 }
 
-function renderStandardTemplate(d, tpl) {
+function renderZenTemplate(d) {
+    const skills = [...(d.technicalSkills||[]), ...(d.softSkills||[])];
     return `
-        <div class="resume-header">
-            ${d.photo ? `<img src="${d.photo}" class="resume-photo" alt="Profile">` : ''}
-            <h1>${d.fullName || 'Your Name'}</h1>
-            <div class="job-title">${d.jobTitle || 'Professional Title'}</div>
-            <div class="contact-row">${renderContactRow(d)}</div>
+        <div class="zen-header">
+            ${d.photo ? `<img src="${d.photo}" class="zen-photo" alt="Profile">` : ''}
+            <div>
+                <h1>${d.fullName || 'Your Name'}</h1>
+                <div class="zen-title">${d.jobTitle || 'Professional Title'}</div>
+                <div class="zen-contact">${renderContactRow(d)}</div>
+            </div>
         </div>
-        <div class="resume-body">
-            ${d.summary ? `<div class="resume-section"><h2>Professional Summary</h2><p class="summary-text">${d.summary}</p></div>` : ''}
-            ${d.experience.length ? `<div class="resume-section"><h2>Experience</h2>${d.experience.map(e => `
-                <div class="resume-entry">
-                    <div class="entry-title">${e.expTitle}</div>
-                    <div class="entry-subtitle">${e.expCompany}</div>
-                    <div class="entry-meta">${[e.expDuration, e.expLocation].filter(Boolean).join(' | ')}</div>
-                    <p class="entry-desc">${e.expDescription}</p>
+        <div class="zen-body">
+            ${d.summary ? `<div class="zen-section"><h2>About</h2><p>${d.summary}</p></div>` : ''}
+            ${d.experience.length ? `<div class="zen-section"><h2>Experience</h2>${d.experience.map(e => `
+                <div class="zen-entry">
+                    <div class="zen-meta">${[e.expDuration, e.expLocation].filter(Boolean).join(' | ')}</div>
+                    <div class="zen-content">
+                        <div class="zen-company">${e.expCompany}</div>
+                        <div class="zen-role">${e.expTitle}</div>
+                        <p>${e.expDescription}</p>
+                    </div>
                 </div>`).join('')}</div>` : ''}
-            ${d.education.length ? `<div class="resume-section"><h2>Education</h2>${d.education.map(e => `
-                <div class="resume-entry">
-                    <div class="entry-title">${e.eduDegree}</div>
-                    <div class="entry-subtitle">${e.eduInstitution}</div>
-                    <div class="entry-meta">${[e.eduDuration, e.eduGpa ? 'GPA: ' + e.eduGpa : ''].filter(Boolean).join(' | ')}</div>
-                    ${e.eduDescription ? `<p class="entry-desc">${e.eduDescription}</p>` : ''}
+            ${d.education.length ? `<div class="zen-section"><h2>Education</h2>${d.education.map(e => `
+                <div class="zen-entry">
+                    <div class="zen-meta">${[e.eduDuration, e.eduGpa ? 'GPA: ' + e.eduGpa : ''].filter(Boolean).join(' | ')}</div>
+                    <div class="zen-content">
+                        <div class="zen-company">${e.eduInstitution}</div>
+                        <div class="zen-role">${e.eduDegree}</div>
+                    </div>
                 </div>`).join('')}</div>` : ''}
-            ${d.technicalSkills.length || d.softSkills.length ? `<div class="resume-section"><h2>Skills</h2>
-                <div class="skills-grid">${[...d.technicalSkills, ...d.softSkills].map(s => `<span class="skill-tag">${s}</span>`).join('')}</div></div>` : ''}
-            ${d.projects.length ? `<div class="resume-section"><h2>Projects</h2>${d.projects.map(p => `
-                <div class="resume-entry">
-                    <div class="entry-title">${p.projName}</div>
-                    <div class="entry-subtitle">${p.projTech}</div>
-                    <div class="entry-meta">${p.projDuration}</div>
-                    <p class="entry-desc">${p.projDescription}</p>
+            ${skills.length ? `<div class="zen-section"><h2>Skills</h2><div class="zen-skills">${skills.map(s => `<span>${s}</span>`).join('')}</div></div>` : ''}
+            ${d.projects.length ? `<div class="zen-section"><h2>Projects</h2>${d.projects.map(p => `
+                <div class="zen-entry">
+                    <div class="zen-meta">${p.projDuration}</div>
+                    <div class="zen-content">
+                        <div class="zen-company">${p.projName}</div>
+                        <div class="zen-role">${p.projTech}</div>
+                        <p>${p.projDescription}</p>
+                    </div>
                 </div>`).join('')}</div>` : ''}
-            ${d.certifications.length ? `<div class="resume-section"><h2>Certifications</h2>${d.certifications.map(c => `
-                <div class="resume-entry">
-                    <div class="entry-title">${c.certName}</div>
-                    <div class="entry-subtitle">${c.certOrg}</div>
-                    <div class="entry-meta">${[c.certDate, c.certId ? 'ID: ' + c.certId : ''].filter(Boolean).join(' | ')}</div>
-                </div>`).join('')}</div>` : ''}
-            ${d.achievements.length ? `<div class="resume-section"><h2>Achievements</h2>${d.achievements.map(a => `<div class="resume-entry"><p class="entry-desc">• ${a}</p></div>`).join('')}</div>` : ''}
-            ${d.languages ? `<div class="resume-section"><h2>Languages</h2><p class="entry-desc">${d.languages}</p></div>` : ''}
         </div>`;
 }
 
-function renderCreativeTemplate(d) {
+function renderNeonTemplate(d) {
+    const skills = [...(d.technicalSkills||[]), ...(d.softSkills||[])];
     return `
-        <div class="resume-sidebar">
+        <div class="neon-sidebar">
+            ${d.photo ? `<div class="neon-photo-wrap"><img src="${d.photo}" class="neon-photo" alt="Profile"></div>` : ''}
             <h1>${d.fullName || 'Your Name'}</h1>
-            <div class="job-title">${d.jobTitle || 'Professional Title'}</div>
-            <div class="sidebar-section"><h3>Contact</h3>
+            <div class="neon-title">${d.jobTitle || 'Professional Title'}</div>
+            
+            <div class="neon-side-section">
+                <h3>Contact</h3>
                 ${d.email ? `<p><i class="fas fa-envelope"></i> ${d.email}</p>` : ''}
                 ${d.phone ? `<p><i class="fas fa-phone"></i> ${d.phone}</p>` : ''}
                 ${d.location ? `<p><i class="fas fa-location-dot"></i> ${d.location}</p>` : ''}
             </div>
-            ${d.technicalSkills.length ? `<div class="sidebar-section"><h3>Skills</h3><ul>${d.technicalSkills.map(s => `<li>• ${s}</li>`).join('')}</ul></div>` : ''}
-            ${d.softSkills.length ? `<div class="sidebar-section"><h3>Soft Skills</h3><ul>${d.softSkills.map(s => `<li>• ${s}</li>`).join('')}</ul></div>` : ''}
-            ${d.languages ? `<div class="sidebar-section"><h3>Languages</h3><p>${d.languages}</p></div>` : ''}
+            ${skills.length ? `<div class="neon-side-section"><h3>Skills</h3><div class="neon-skills">${skills.map(s => `<span>${s}</span>`).join('')}</div></div>` : ''}
         </div>
-        <div class="resume-main">
-            ${d.summary ? `<div class="resume-section"><h2>About Me</h2><p class="summary-text">${d.summary}</p></div>` : ''}
-            ${d.experience.length ? `<div class="resume-section"><h2>Experience</h2>${d.experience.map(e => `
-                <div class="resume-entry"><div class="entry-title">${e.expTitle}</div><div class="entry-subtitle">${e.expCompany}</div>
-                <div class="entry-meta">${[e.expDuration, e.expLocation].filter(Boolean).join(' | ')}</div>
-                <p class="entry-desc">${e.expDescription}</p></div>`).join('')}</div>` : ''}
-            ${d.education.length ? `<div class="resume-section"><h2>Education</h2>${d.education.map(e => `
-                <div class="resume-entry"><div class="entry-title">${e.eduDegree}</div><div class="entry-subtitle">${e.eduInstitution}</div>
-                <div class="entry-meta">${[e.eduDuration, e.eduGpa ? 'GPA: ' + e.eduGpa : ''].filter(Boolean).join(' | ')}</div></div>`).join('')}</div>` : ''}
-            ${d.projects.length ? `<div class="resume-section"><h2>Projects</h2>${d.projects.map(p => `
-                <div class="resume-entry"><div class="entry-title">${p.projName}</div><div class="entry-subtitle">${p.projTech}</div>
-                <div class="entry-meta">${p.projDuration}</div><p class="entry-desc">${p.projDescription}</p></div>`).join('')}</div>` : ''}
-            ${d.certifications.length ? `<div class="resume-section"><h2>Certifications</h2>${d.certifications.map(c => `
-                <div class="resume-entry"><div class="entry-title">${c.certName}</div><div class="entry-subtitle">${c.certOrg} — ${c.certDate}</div></div>`).join('')}</div>` : ''}
+        <div class="neon-main">
+            ${d.summary ? `<div class="neon-section"><h2>Summary</h2><p>${d.summary}</p></div>` : ''}
+            ${d.experience.length ? `<div class="neon-section"><h2>Experience</h2>${d.experience.map(e => `
+                <div class="neon-card">
+                    <div class="neon-card-header">
+                        <div>
+                            <strong>${e.expTitle}</strong>
+                            <span>${e.expCompany}</span>
+                        </div>
+                        <div class="neon-date">${e.expDuration}</div>
+                    </div>
+                    <p>${e.expDescription}</p>
+                </div>`).join('')}</div>` : ''}
+            ${d.education.length ? `<div class="neon-section"><h2>Education</h2>${d.education.map(e => `
+                <div class="neon-card">
+                    <div class="neon-card-header">
+                        <div>
+                            <strong>${e.eduDegree}</strong>
+                            <span>${e.eduInstitution}</span>
+                        </div>
+                        <div class="neon-date">${e.eduDuration}</div>
+                    </div>
+                </div>`).join('')}</div>` : ''}
+            ${d.projects.length ? `<div class="neon-section"><h2>Projects</h2>${d.projects.map(p => `
+                <div class="neon-card">
+                    <div class="neon-card-header">
+                        <div>
+                            <strong>${p.projName}</strong>
+                            <span>${p.projTech}</span>
+                        </div>
+                        <div class="neon-date">${p.projDuration}</div>
+                    </div>
+                    <p>${p.projDescription}</p>
+                </div>`).join('')}</div>` : ''}
         </div>`;
 }
 
-function renderExecutiveTemplate(d) {
+// ==================== ATS CLEAN TEMPLATE (matches reference) ====================
+function renderAtsCleanTemplate(d) {
+    const allSkills = [...(d.technicalSkills||[]), ...(d.softSkills||[])];
+    const contactParts = [d.location, d.email, d.phone, d.website].filter(Boolean);
+
+    function formatBullets(text) {
+        if (!text) return '';
+        const lines = text.split(/\n|•|-/).map(l => l.trim()).filter(l => l.length > 1);
+        if (lines.length <= 1) return `<p class="ats-para">${text}</p>`;
+        return '<ul class="ats-bullets">' + lines.map(l => `<li>${l}</li>`).join('') + '</ul>';
+    }
+
     return `
-        <div class="resume-header">
-            <div class="header-left">
-                <h1>${d.fullName || 'Your Name'}</h1>
-                <div class="job-title">${d.jobTitle || 'Professional Title'}</div>
-            </div>
-            <div class="header-right">
-                ${d.email ? `<div><i class="fas fa-envelope"></i> ${d.email}</div>` : ''}
-                ${d.phone ? `<div><i class="fas fa-phone"></i> ${d.phone}</div>` : ''}
-                ${d.location ? `<div><i class="fas fa-location-dot"></i> ${d.location}</div>` : ''}
-                ${d.website ? `<div><i class="fas fa-globe"></i> ${d.website}</div>` : ''}
-            </div>
+    <div class="ats-clean-wrap">
+        <div class="ats-header">
+            <h1>${(d.fullName || 'YOUR NAME').toUpperCase()}</h1>
+            ${d.jobTitle ? `<div class="ats-subtitle">${d.jobTitle}</div>` : ''}
+            ${contactParts.length ? `<div class="ats-contact">${contactParts.join(' | ')}</div>` : ''}
         </div>
-        <div class="resume-body">
-            ${d.summary ? `<div class="resume-section"><h2>Executive Summary</h2><p class="summary-text">${d.summary}</p></div>` : ''}
-            ${d.experience.length ? `<div class="resume-section"><h2>Professional Experience</h2>${d.experience.map(e => `
-                <div class="resume-entry"><div class="entry-title">${e.expTitle}</div><div class="entry-subtitle">${e.expCompany}</div>
-                <div class="entry-meta">${[e.expDuration, e.expLocation].filter(Boolean).join(' | ')}</div>
-                <p class="entry-desc">${e.expDescription}</p></div>`).join('')}</div>` : ''}
-            ${d.education.length ? `<div class="resume-section"><h2>Education</h2>${d.education.map(e => `
-                <div class="resume-entry"><div class="entry-title">${e.eduDegree}</div><div class="entry-subtitle">${e.eduInstitution}</div>
-                <div class="entry-meta">${[e.eduDuration, e.eduGpa ? 'GPA: ' + e.eduGpa : ''].filter(Boolean).join(' | ')}</div></div>`).join('')}</div>` : ''}
-            ${d.technicalSkills.length ? `<div class="resume-section"><h2>Core Competencies</h2>
-                <div class="skills-grid">${d.technicalSkills.map(s => `<span class="skill-tag">${s}</span>`).join('')}</div></div>` : ''}
-            ${d.projects.length ? `<div class="resume-section"><h2>Key Projects</h2>${d.projects.map(p => `
-                <div class="resume-entry"><div class="entry-title">${p.projName}</div><div class="entry-subtitle">${p.projTech}</div>
-                <p class="entry-desc">${p.projDescription}</p></div>`).join('')}</div>` : ''}
-            ${d.certifications.length ? `<div class="resume-section"><h2>Certifications</h2>${d.certifications.map(c => `
-                <div class="resume-entry"><div class="entry-title">${c.certName}</div><div class="entry-subtitle">${c.certOrg} — ${c.certDate}</div></div>`).join('')}</div>` : ''}
-            ${d.achievements.length ? `<div class="resume-section"><h2>Achievements</h2>${d.achievements.map(a => `<div class="resume-entry"><p class="entry-desc">• ${a}</p></div>`).join('')}</div>` : ''}
-        </div>`;
+
+        ${d.summary ? `
+        <div class="ats-section">
+            <h2>PROFESSIONAL SUMMARY</h2>
+            <hr class="ats-rule">
+            <p class="ats-para">${d.summary}</p>
+        </div>` : ''}
+
+        ${d.experience.length ? `
+        <div class="ats-section">
+            <h2>WORK EXPERIENCE</h2>
+            <hr class="ats-rule">
+            ${d.experience.map(e => `
+            <div class="ats-entry">
+                <div class="ats-entry-header">
+                    <strong>${e.expTitle}</strong>
+                    <span class="ats-date">${e.expDuration || ''}</span>
+                </div>
+                <div class="ats-company">${[e.expCompany, e.expLocation].filter(Boolean).join(', ')}</div>
+                ${formatBullets(e.expDescription)}
+            </div>`).join('')}
+        </div>` : ''}
+
+        ${d.education.length ? `
+        <div class="ats-section">
+            <h2>EDUCATION</h2>
+            <hr class="ats-rule">
+            ${d.education.map(e => `
+            <div class="ats-entry">
+                <div class="ats-entry-header">
+                    <strong>${e.eduDegree}</strong>
+                    <span class="ats-date">${e.eduDuration ? 'Graduated: ' + e.eduDuration : ''}</span>
+                </div>
+                <div class="ats-company">${[e.eduInstitution, e.eduGpa ? 'GPA: '+e.eduGpa : ''].filter(Boolean).join(' · ')}</div>
+            </div>`).join('')}
+        </div>` : ''}
+
+        ${allSkills.length ? `
+        <div class="ats-section">
+            <h2>SKILLS</h2>
+            <hr class="ats-rule">
+            <ul class="ats-bullets">
+                ${chunk(allSkills, 4).map(row => `<li>${row.join(', ')}</li>`).join('')}
+            </ul>
+        </div>` : ''}
+
+        ${d.projects.length ? `
+        <div class="ats-section">
+            <h2>PROJECTS</h2>
+            <hr class="ats-rule">
+            ${d.projects.map(p => `
+            <div class="ats-entry">
+                <div class="ats-entry-header">
+                    <strong>${p.projName}</strong>
+                    <span class="ats-date">${p.projDuration||''}</span>
+                </div>
+                <div class="ats-company">${p.projTech}</div>
+                ${formatBullets(p.projDescription)}
+            </div>`).join('')}
+        </div>` : ''}
+
+        ${d.certifications.length ? `
+        <div class="ats-section">
+            <h2>CERTIFICATIONS</h2>
+            <hr class="ats-rule">
+            <ul class="ats-bullets">
+                ${d.certifications.map(c => `<li>${c.certName}${c.certOrg ? ' — ' + c.certOrg : ''}${c.certDate ? ' ('+c.certDate+')' : ''}</li>`).join('')}
+            </ul>
+        </div>` : ''}
+
+        ${d.achievements.length ? `
+        <div class="ats-section">
+            <h2>ACHIEVEMENTS</h2>
+            <hr class="ats-rule">
+            <ul class="ats-bullets">
+                ${d.achievements.map(a => `<li>${a}</li>`).join('')}
+            </ul>
+        </div>` : ''}
+    </div>`;
+}
+
+// helper: split array into chunks
+function chunk(arr, size) {
+    const out = [];
+    for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+    return out;
+}
+
+// ==================== ATS PRO TEMPLATE (darker header bar) ====================
+function renderAtsProTemplate(d) {
+    const allSkills = [...(d.technicalSkills||[]), ...(d.softSkills||[])];
+    const contactParts = [d.location, d.email, d.phone, d.website].filter(Boolean);
+
+    function formatBullets(text) {
+        if (!text) return '';
+        const lines = text.split(/\n|•|-/).map(l => l.trim()).filter(l => l.length > 1);
+        if (lines.length <= 1) return `<p class="ats-para">${text}</p>`;
+        return '<ul class="ats-bullets">' + lines.map(l => `<li>${l}</li>`).join('') + '</ul>';
+    }
+
+    return `
+    <div class="ats-pro-wrap">
+        <div class="ats-pro-header-bar">
+            <h1>${(d.fullName || 'YOUR NAME').toUpperCase()}</h1>
+            ${d.jobTitle ? `<div class="ats-pro-title">${d.jobTitle}</div>` : ''}
+            ${contactParts.length ? `<div class="ats-contact" style="color:#ccc; margin-top:6px;">${contactParts.join(' | ')}</div>` : ''}
+        </div>
+        <div class="ats-pro-body">
+        ${d.summary ? `
+        <div class="ats-section">
+            <h2>PROFESSIONAL SUMMARY</h2>
+            <hr class="ats-rule">
+            <p class="ats-para">${d.summary}</p>
+        </div>` : ''}
+
+        ${d.experience.length ? `
+        <div class="ats-section">
+            <h2>WORK EXPERIENCE</h2>
+            <hr class="ats-rule">
+            ${d.experience.map(e => `
+            <div class="ats-entry">
+                <div class="ats-entry-header">
+                    <strong>${e.expTitle}</strong>
+                    <span class="ats-date">${e.expDuration||''}</span>
+                </div>
+                <div class="ats-company">${[e.expCompany, e.expLocation].filter(Boolean).join(', ')}</div>
+                ${formatBullets(e.expDescription)}
+            </div>`).join('')}
+        </div>` : ''}
+
+        ${d.education.length ? `
+        <div class="ats-section">
+            <h2>EDUCATION</h2>
+            <hr class="ats-rule">
+            ${d.education.map(e => `
+            <div class="ats-entry">
+                <div class="ats-entry-header">
+                    <strong>${e.eduDegree}</strong>
+                    <span class="ats-date">${e.eduDuration ? 'Graduated: '+e.eduDuration : ''}</span>
+                </div>
+                <div class="ats-company">${[e.eduInstitution, e.eduGpa ? 'GPA: '+e.eduGpa : ''].filter(Boolean).join(' · ')}</div>
+            </div>`).join('')}
+        </div>` : ''}
+
+        ${allSkills.length ? `
+        <div class="ats-section">
+            <h2>SKILLS</h2>
+            <hr class="ats-rule">
+            <ul class="ats-bullets">
+                ${chunk(allSkills, 4).map(row => `<li>${row.join(', ')}</li>`).join('')}
+            </ul>
+        </div>` : ''}
+
+        ${d.certifications.length ? `
+        <div class="ats-section">
+            <h2>CERTIFICATIONS</h2>
+            <hr class="ats-rule">
+            <ul class="ats-bullets">
+                ${d.certifications.map(c => `<li>${c.certName}${c.certOrg ? ' — '+c.certOrg : ''}${c.certDate ? ' ('+c.certDate+')' : ''}</li>`).join('')}
+            </ul>
+        </div>` : ''}
+        </div>
+    </div>`;
+}
+
+// ==================== IMPORT RESUME FEATURE ====================
+function handleImportDrop(event) {
+    event.preventDefault();
+    document.getElementById('importDropArea').classList.remove('drag-over');
+    const file = event.dataTransfer.files[0];
+    if (file) processImportFile(file);
+}
+
+function handleResumeImport(event) {
+    const file = event.target.files[0];
+    if (file) processImportFile(file);
+}
+
+function processImportFile(file) {
+    const status = document.getElementById('importStatus');
+    const icon = document.getElementById('importIcon');
+    status.style.display = 'block';
+    status.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Reading your resume...';
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const text = e.target.result;
+        autoFillFromText(text);
+        icon.innerHTML = '<i class="fas fa-check-circle" style="font-size:2rem; color:#27ae60;"></i>';
+        status.style.background = 'rgba(39,174,96,0.1)';
+        status.style.color = '#27ae60';
+        status.innerHTML = '<i class="fas fa-check-circle"></i> Resume imported! We\'ve pre-filled what we found. Please review and edit below.';
+    };
+    reader.onerror = () => { status.innerHTML = '<i class="fas fa-times-circle"></i> Failed to read file. Try a .txt file.'; };
+    reader.readAsText(file);
+}
+
+function autoFillFromText(text) {
+    // Name: first capitalized line that seems like a name
+    const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+    
+    // Email regex
+    const emailMatch = text.match(/[\w.-]+@[\w.-]+\.\w+/);
+    if (emailMatch) setField('email', emailMatch[0]);
+
+    // Phone regex
+    const phoneMatch = text.match(/(\+?\d[\d\s\-().]{7,15}\d)/);
+    if (phoneMatch) setField('phone', phoneMatch[0].trim());
+
+    // LinkedIn / Website
+    const websiteMatch = text.match(/(?:linkedin\.com\/in\/|github\.com\/|https?:\/\/[\w./\-]+)[\w./\-]*/);
+    if (websiteMatch) setField('website', websiteMatch[0]);
+
+    // First long non-email line as name
+    for (const line of lines.slice(0, 5)) {
+        if (!line.includes('@') && !line.match(/\d{5,}/) && line.split(' ').length >= 2 && line.split(' ').length <= 5 && line.length < 50) {
+            setField('fullName', line);
+            break;
+        }
+    }
+
+    // Job Title: line after name that contains profession keywords
+    const titleKeywords = /engineer|developer|designer|manager|analyst|consultant|director|specialist|architect|scientist|intern|officer|executive|lead|head|coordinator/i;
+    for (const line of lines.slice(1, 10)) {
+        if (titleKeywords.test(line) && line.length < 80) {
+            setField('jobTitle', line);
+            break;
+        }
+    }
+
+    // Skills: look for comma-separated skill lists
+    const skillsMatch = text.match(/skills?[:\s]+([A-Za-z0-9 ,/|•\-&+#.]+)/im);
+    if (skillsMatch) {
+        const skills = skillsMatch[1].split(/[,|•\n]/).map(s=>s.trim()).filter(s=>s.length > 1 && s.length < 30);
+        if (skills.length) setField('technicalSkills', skills.slice(0, 10).join(', '));
+    }
+
+    showToast('✓ Resume imported! Please review & edit the pre-filled fields.');
+}
+
+function setField(id, value) {
+    const el = document.getElementById(id);
+    if (el) {
+        el.value = value;
+        el.style.transition = 'background-color 0.5s ease';
+        el.style.backgroundColor = 'rgba(108, 92, 231, 0.2)';
+        setTimeout(() => {
+            el.style.backgroundColor = '';
+        }, 1500);
+    }
 }
 
 // ==================== PORTFOLIO RENDERING ====================
@@ -669,14 +1020,19 @@ function downloadPDF() {
         showToast('Please generate a resume first');
         return;
     }
-    showToast('Generating PDF...');
+    
+    // Inject Credit System Wall
+    // Removed CheckCredits constraint
+    showToast(`Generating PDF... (Credits left: ${freeCredits})`);
+
     const filename = `${resumeData.fullName || 'Resume'}_Resume.pdf`;
     const opt = {
-        margin: 0,
+        margin: [10, 10, 10, 10], // Top, Right, Bottom, Left margins (in mm)
         filename: filename,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        image: { type: 'jpeg', quality: 1.0 },
+        html2canvas: { scale: 3, useCORS: true, letterRendering: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: 'css', before: '.resume-section' } // Prevent cutting sections
     };
     
     // Workaround for Chrome/Edge bug where filenames are changed to UUIDs
@@ -703,7 +1059,10 @@ function downloadWord() {
         return;
     }
     
-    showToast('Generating Word Document...');
+    // Inject Credit System Wall
+    // Removed CheckCredits constraint
+    showToast(`Downloading Word Document... (Credits left: ${freeCredits})`);
+    
     const filename = `${resumeData.fullName || 'Resume'}_Resume.doc`;
     
     // Create HTML structure compatible with MS Word
@@ -765,6 +1124,50 @@ function toggleTheme() {
     const isLight = document.body.classList.contains('light-theme');
     document.getElementById('themeIcon').className = isLight ? 'fas fa-sun' : 'fas fa-moon';
     localStorage.setItem('theme', isLight ? 'light' : 'dark');
+}
+
+function openSettingsModal() { document.getElementById('settingsModal').classList.add('active'); }
+function closeSettingsModal() { document.getElementById('settingsModal').classList.remove('active'); }
+
+function openBillingModal() { document.getElementById('billingModal').classList.add('active'); }
+function closeBillingModal() { document.getElementById('billingModal').classList.remove('active'); }
+
+function openUpgradeModal() { document.getElementById('upgradeModal').classList.add('active'); }
+function closeUpgradeModal() { document.getElementById('upgradeModal').classList.remove('active'); }
+
+function openProjectsModal() { 
+    document.getElementById('projectTitleDisplay').innerText = (resumeData.fullName ? resumeData.fullName + "'s Resume" : "Main Resume");
+    document.getElementById('projectsModal').classList.add('active'); 
+}
+function closeProjectsModal() { document.getElementById('projectsModal').classList.remove('active'); }
+
+function updateBillingUI() {
+    const max = 3;
+    const used = max - freeCredits;
+    const pct = Math.round((used / max) * 100);
+    
+    document.getElementById('billingUsageText').innerText = `${used} / ${max}`;
+    document.getElementById('billingProgressBar').style.width = `${pct}%`;
+    document.getElementById('creditsRemainingText').innerText = `${freeCredits} ${freeCredits === 1 ? 'credit' : 'credits'}`;
+    document.getElementById('creditBadge').innerText = `${freeCredits} Credits`;
+}
+
+function checkCredits() {
+    if (freeCredits <= 0) {
+        openUpgradeModal();
+        return false;
+    }
+    freeCredits--;
+    localStorage.setItem('freeCredits', freeCredits);
+    updateBillingUI();
+    return true;
+}
+
+function clearAllData() {
+    if (confirm("Are you sure? This will delete all your beautiful resume data!")) {
+        localStorage.clear();
+        window.location.reload();
+    }
 }
 // Load saved theme
 (function loadTheme() {

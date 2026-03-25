@@ -405,58 +405,49 @@ body {
 }
 .resume-classic .summary-text { font-size: 0.9rem; color: #444; line-height: 1.7; }
 
-/* -- Minimal Template -- */
-.resume-minimal .resume-header { padding: 2.5rem 2rem 1.5rem; border-bottom: 3px solid #222; }
-.resume-minimal .resume-header h1 { font-size: 2.2rem; font-weight: 900; color: #111; letter-spacing: -0.02em; }
-.resume-minimal .resume-header .job-title { font-size: 1rem; color: #666; font-weight: 400; margin-bottom: 0.75rem; }
-.resume-minimal .contact-row { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: #888; }
-.resume-minimal .contact-row span { display: flex; align-items: center; gap: 0.3rem; }
-.resume-minimal .resume-body { padding: 1.5rem 2rem; }
-.resume-minimal .resume-section { margin-bottom: 1.5rem; }
-.resume-minimal .resume-section h2 {
-    font-size: 0.85rem; font-weight: 700; color: #111;
-    text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.75rem;
-}
-.resume-minimal .entry-title { font-weight: 700; font-size: 0.95rem; }
-.resume-minimal .entry-subtitle { font-weight: 400; font-size: 0.85rem; color: #555; }
-.resume-minimal .entry-meta { font-size: 0.8rem; color: #999; }
-.resume-minimal .entry-desc { font-size: 0.85rem; color: #555; line-height: 1.6; }
-.resume-minimal .skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.resume-minimal .skill-tag { font-size: 0.8rem; color: #333; font-weight: 500; }
-.resume-minimal .skill-tag::after { content: ' •'; color: #ccc; }
-.resume-minimal .skill-tag:last-child::after { content: ''; }
-.resume-minimal .summary-text { font-size: 0.9rem; color: #555; line-height: 1.7; }
+/* -- Zen Minimal Template -- */
+.resume-zen { background: #fafafa; color: #333; font-family: 'Inter', sans-serif; padding: 2rem; }
+.zen-header { display: flex; align-items: center; gap: 2rem; border-bottom: 2px solid #e5e5e5; padding-bottom: 2rem; margin-bottom: 2rem; }
+.zen-photo { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; }
+.zen-header h1 { font-size: 2.5rem; font-weight: 300; letter-spacing: -1px; margin: 0; color: #111; }
+.zen-title { font-size: 1.1rem; color: #666; font-weight: 500; margin-top: 0.2rem; }
+.zen-contact { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.8rem; font-size: 0.85rem; color: #888; }
+.zen-contact span { display: flex; align-items: center; gap: 0.4rem; }
+.zen-section { margin-bottom: 2rem; }
+.zen-section h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; color: #999; margin-bottom: 1.2rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; }
+.zen-entry { display: flex; gap: 2rem; margin-bottom: 1.5rem; }
+.zen-meta { flex: 0 0 120px; font-size: 0.85rem; color: #888; font-variant-numeric: tabular-nums; }
+.zen-content { flex: 1; }
+.zen-company { font-weight: 600; font-size: 1.05rem; color: #222; }
+.zen-role { font-size: 0.9rem; color: #666; margin-bottom: 0.4rem; font-style: italic; }
+.zen-content p { font-size: 0.9rem; line-height: 1.6; color: #555; }
+.zen-skills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.zen-skills span { font-size: 0.85rem; padding: 0.3rem 0.8rem; border: 1px solid #ddd; border-radius: 20px; color: #555; }
 
-/* -- Creative Template -- */
-.resume-creative { display: grid; grid-template-columns: 220px 1fr; min-height: 297mm; }
-.resume-creative .resume-sidebar {
-    background: linear-gradient(180deg, #f59e0b, #ef4444);
-    color: #fff; padding: 2rem 1.2rem;
-}
-.resume-creative .resume-sidebar h1 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.25rem; }
-.resume-creative .resume-sidebar .job-title { font-size: 0.8rem; opacity: 0.85; margin-bottom: 1.5rem; }
-.resume-creative .sidebar-section { margin-bottom: 1.5rem; }
-.resume-creative .sidebar-section h3 {
-    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em;
-    opacity: 0.7; margin-bottom: 0.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid rgba(255,255,255,0.3);
-}
-.resume-creative .sidebar-section p, .resume-creative .sidebar-section li {
-    font-size: 0.75rem; line-height: 1.5; opacity: 0.9;
-}
-.resume-creative .sidebar-section ul { list-style: none; }
-.resume-creative .sidebar-section li { margin-bottom: 0.25rem; }
-.resume-creative .resume-main { padding: 2rem; }
-.resume-creative .resume-section { margin-bottom: 1.5rem; }
-.resume-creative .resume-section h2 {
-    font-size: 1rem; font-weight: 700; color: #ef4444;
-    text-transform: uppercase; letter-spacing: 0.08em;
-    padding-bottom: 0.5rem; border-bottom: 2px solid #f59e0b; margin-bottom: 1rem;
-}
-.resume-creative .entry-title { font-weight: 700; font-size: 0.95rem; }
-.resume-creative .entry-subtitle { font-weight: 500; font-size: 0.85rem; color: #f59e0b; }
-.resume-creative .entry-meta { font-size: 0.8rem; color: #666; }
-.resume-creative .entry-desc { font-size: 0.85rem; color: #444; line-height: 1.6; }
-.resume-creative .summary-text { font-size: 0.9rem; color: #444; line-height: 1.7; }
+/* -- Neon Colorful Template -- */
+.resume-neon { display: grid; grid-template-columns: 260px 1fr; background: #fff; color: #333; min-height: 297mm; font-family: 'Outfit', sans-serif;}
+.neon-sidebar { background: #0f172a; color: #fff; padding: 2.5rem 1.5rem; position: relative; overflow: hidden; }
+.neon-sidebar::before { content: ''; position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: #ec4899; filter: blur(60px); opacity: 0.5; border-radius: 50%; }
+.neon-sidebar::after { content: ''; position: absolute; bottom: -50px; left: -50px; width: 150px; height: 150px; background: #3b82f6; filter: blur(60px); opacity: 0.5; border-radius: 50%; }
+.neon-photo-wrap { position: relative; z-index: 1; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, #3b82f6, #ec4899); display: inline-block; margin-bottom: 1.5rem; }
+.neon-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; display: block; border: 3px solid #0f172a; }
+.neon-sidebar h1 { position: relative; z-index: 1; font-size: 1.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 0.2rem; }
+.neon-title { position: relative; z-index: 1; font-size: 1rem; color: #94a3b8; margin-bottom: 2rem; }
+.neon-side-section { position: relative; z-index: 1; margin-bottom: 2rem; }
+.neon-side-section h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: #3b82f6; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.4rem; }
+.neon-side-section p { font-size: 0.85rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.6rem; color: #e2e8f0; }
+.neon-skills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.neon-skills span { font-size: 0.75rem; background: rgba(255,255,255,0.1); padding: 0.3rem 0.6rem; border-radius: 4px; color: #f8fafc; }
+.neon-main { padding: 3rem; background: #f8fafc; }
+.neon-section { margin-bottom: 2.5rem; }
+.neon-section h2 { font-size: 1.2rem; font-weight: 800; color: #0f172a; margin-bottom: 1.2rem; display: inline-block; position: relative; }
+.neon-section h2::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 50%; height: 3px; background: linear-gradient(90deg, #3b82f6, #ec4899); border-radius: 2px; }
+.neon-card { background: #fff; padding: 1.2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); margin-bottom: 1rem; border-left: 3px solid #3b82f6; }
+.neon-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+.neon-card-header strong { display: block; font-size: 1.05rem; color: #1e293b; }
+.neon-card-header span { font-size: 0.9rem; color: #64748b; font-weight: 500; }
+.neon-date { font-size: 0.8rem; color: #94a3b8; font-weight: 600; background: #f1f5f9; padding: 0.2rem 0.5rem; border-radius: 4px; }
+.neon-card p { font-size: 0.9rem; color: #475569; line-height: 1.6; margin-top: 0.5rem; }
 
 /* -- Executive Template -- */
 .resume-executive .resume-header {
@@ -849,4 +840,247 @@ body.light-theme #particleCanvas {
         box-shadow: none !important; width: 100% !important;
         min-height: auto !important;
     }
+}
+
+/* ==================== IMPORT RESUME CARD ==================== */
+.import-resume-card label { font-size: 1rem; margin-bottom: 0.6rem; display: block; }
+.import-drop-area {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--bg-card);
+}
+.import-drop-area:hover, .import-drop-area.drag-over {
+    border-color: var(--accent-1);
+    background: rgba(108, 92, 231, 0.07);
+}
+.import-drop-area p { font-size: 0.95rem; color: var(--text-primary); }
+
+/* ==================== ATS TEMPLATE BADGE ==================== */
+.ats-badge {
+    background: #27ae60;
+    color: white;
+    font-size: 0.6rem;
+    padding: 0.1rem 0.3rem;
+    border-radius: 4px;
+    font-weight: 700;
+    margin-left: 0.3rem;
+    vertical-align: middle;
+}
+
+/* Template previews for new ATS */
+.ats-clean-preview {
+    background: white;
+    border-left: 4px solid #1a1a2e;
+    position: relative;
+}
+.ats-clean-preview::before {
+    content: '';
+    position: absolute;
+    top: 6px; left: 10px; right: 10px; height: 4px;
+    background: #1a1a2e; border-radius: 2px;
+}
+.ats-clean-preview::after {
+    content: '';
+    position: absolute;
+    top: 14px; left: 10px; right: 20px; height: 2px;
+    background: #ccc; border-radius: 1px;
+    box-shadow: 0 4px 0 #eee, 0 8px 0 #ccc, 0 12px 0 #eee;
+}
+
+.ats-pro-preview {
+    background: white;
+    position: relative;
+}
+.ats-pro-preview::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 12px;
+    background: #2c3e50;
+}
+.ats-pro-preview::after {
+    content: '';
+    position: absolute;
+    top: 16px; left: 10px; right: 10px; height: 3px;
+    background: #ccc; border-radius: 1px;
+    box-shadow: 0 5px 0 #eee, 0 10px 0 #ccc, 0 15px 0 #eee;
+}
+
+/* ==================== ATS CLEAN / PRO SHARED TYPOGRAPHY ==================== */
+.ats-clean-wrap, .ats-pro-wrap {
+    font-family: 'Times New Roman', Times, serif;
+    color: #111;
+    background: white;
+    font-size: 10.5pt;
+    line-height: 1.5;
+}
+
+/* ATS Clean — centered header */
+.ats-header {
+    text-align: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+}
+.ats-header h1 {
+    font-size: 22pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #000;
+    margin: 0;
+}
+.ats-subtitle {
+    font-size: 11pt;
+    color: #333;
+    margin-top: 3px;
+}
+.ats-contact {
+    font-size: 9.5pt;
+    color: #444;
+    margin-top: 4px;
+}
+
+/* Section headers */
+.ats-section { margin-top: 12px; }
+.ats-section h2 {
+    font-size: 11pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #000;
+    margin: 0 0 2px 0;
+}
+hr.ats-rule {
+    border: none;
+    border-top: 1.5px solid #000;
+    margin: 2px 0 6px 0;
+}
+
+/* Entry rows */
+.ats-entry { margin-bottom: 8px; }
+.ats-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+.ats-entry-header strong { font-size: 10.5pt; font-weight: 700; color: #000; }
+.ats-date { font-size: 9.5pt; color: #333; white-space: nowrap; }
+.ats-company { font-size: 10pt; color: #444; font-style: italic; margin-bottom: 3px; }
+.ats-para { margin: 3px 0; font-size: 10pt; color: #111; }
+.ats-bullets {
+    margin: 3px 0 0 18px;
+    padding: 0;
+    font-size: 10pt;
+    color: #111;
+}
+.ats-bullets li { margin-bottom: 2px; }
+
+/* ATS Pro — dark header bar */
+.ats-pro-header-bar {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 1.2rem 1.5rem 1rem;
+}
+.ats-pro-header-bar h1 {
+    font-size: 22pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+    margin: 0;
+}
+.ats-pro-title {
+    font-size: 11pt;
+    color: #bdc3c7;
+    margin-top: 4px;
+}
+.ats-pro-body { padding: 0; }
+.ats-pro-wrap .ats-section h2 { color: #2c3e50; }
+.ats-pro-wrap hr.ats-rule { border-top-color: #2c3e50; }
+
+/* ==================== FOOTER ==================== */
+.landing-footer {
+    background: var(--bg-secondary);
+    padding: 4rem 2rem 2rem;
+    border-top: 1px solid var(--border-color);
+}
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+.footer-brand h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+.footer-brand p {
+    color: var(--text-muted);
+}
+.footer-connect h3 {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+.footer-connect p {
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+.connect-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent-1);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+}
+.connect-email:hover {
+    color: var(--accent-2);
+}
+.footer-copyright {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Contact Form Specifics */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 0.5rem;
+}
+.form-row {
+    display: flex;
+    gap: 0.8rem;
+}
+.contact-input, .contact-textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-document);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+.contact-input:focus, .contact-textarea:focus {
+    outline: none;
+    border-color: var(--accent-1);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+}
+.contact-textarea {
+    min-height: 80px;
+    font-family: inherit;
+    resize: vertical;
 }
