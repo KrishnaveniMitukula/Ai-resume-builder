@@ -47,13 +47,8 @@ Usually, you make a paper resume, and then if you want a personal website to sho
 *Your Website's Use:* They fill out the form ONE time. When they hit generate, your website gives them both a PDF Resume to print/email, and a scrolling Personal Web Portfolio they can share with recruiters via a link.
 
 **4. Complete Privacy and Freedom**
-Most online resume builders force you to create an account, steal your email address, and then at the very end, demand $15 to download your own PDF without a watermark. 
-*Your Website's Use:* It runs entirely offline in their browser. Nobody tracks their data, they don't need a login, and they can download their PDF or Word document completely free, instantly.
+Most online resume builders force you to create an account, steal your email address, and then at the very end, demand $15 to download your own PDF without a watermark.
 
-### 🎯 Who is this for?
-- **College Students (like BCA students)**: Who need to quickly generate a resume for internships and want an impressive web portfolio to stand out.
-- **Professionals**: Who want to quickly update their resume format to something more modern.
-- **Freelancers**: Who need a quick, beautiful portfolio to send to clients via a link.
 ---
 
 ## 🚀 Live Demo
