@@ -1,5 +1,7 @@
 # Resume & Portfolio Builder
 
+🚀 **Live Demo:** [https://ai-resume-builder-five-indol.vercel.app/](https://ai-resume-builder-five-indol.vercel.app/)
+
 A professional, client-side web application I built to quickly generate high-quality, ATS-optimized resumes and portfolios without the need for an account or complex setup.
 
 ## Features
