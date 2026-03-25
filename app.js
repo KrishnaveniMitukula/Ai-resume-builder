@@ -6,6 +6,29 @@ let resumeData = {};
 let aiTargetField = null;
 let profilePhotoData = null;
 let accentColor = '#6c5ce7';
+let isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+// ==================== LOGIN LOGIC ====================
+function requireLogin() {
+    if (isLoggedIn) {
+        showSection('builder');
+    } else {
+        document.getElementById('loginModal').classList.add('active');
+    }
+}
+
+function closeLoginModal() {
+    document.getElementById('loginModal').classList.remove('active');
+}
+
+function handleLogin(e) {
+    e.preventDefault();
+    isLoggedIn = true;
+    localStorage.setItem('isLoggedIn', 'true');
+    closeLoginModal();
+    showToast('Login successful!');
+    showSection('builder');
+}
 
 // ==================== PARTICLES ====================
 (function initParticles() {

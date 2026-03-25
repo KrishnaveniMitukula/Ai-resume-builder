@@ -25,13 +25,13 @@
             <div class="nav-links" id="navLinks">
                 <a href="#features" class="nav-link" data-section="landing">Features</a>
                 <a href="#how-it-works" class="nav-link" data-section="landing">How It Works</a>
-                <a href="#" class="nav-link" id="navBuilder" onclick="showSection('builder')">Builder</a>
+                <a href="#" class="nav-link" id="navBuilder" onclick="requireLogin()">Builder</a>
                 <a href="#" class="nav-link" id="navPortfolio" onclick="showSection('portfolio')">Portfolio</a>
             </div>
             <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">
                 <i class="fas fa-moon" id="themeIcon"></i>
             </button>
-            <button class="nav-cta" id="getStartedNav" onclick="showSection('builder')">
+            <button class="nav-cta" id="getStartedNav" onclick="requireLogin()">
                 Get Started <i class="fas fa-arrow-right"></i>
             </button>
             <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
@@ -56,7 +56,7 @@
                     stunning, professional resumes and portfolio pages — ready to download and share.
                 </p>
                 <div class="hero-actions">
-                    <button class="btn btn-primary btn-lg" id="heroStartBtn" onclick="showSection('builder')">
+                    <button class="btn btn-primary btn-lg" id="heroStartBtn" onclick="requireLogin()">
                         <i class="fas fa-rocket"></i> Start Building Free
                     </button>
                     <button class="btn btn-outline btn-lg" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
@@ -222,7 +222,7 @@
             <div class="cta-content">
                 <h2>Ready to Build Your <span class="gradient-text">Dream Resume</span>?</h2>
                 <p>Join thousands of professionals who landed their dream jobs with our AI-powered builder.</p>
-                <button class="btn btn-primary btn-lg" onclick="showSection('builder')">
+                <button class="btn btn-primary btn-lg" onclick="requireLogin()">
                     <i class="fas fa-rocket"></i> Start Building Now
                 </button>
             </div>
@@ -653,6 +653,33 @@
 
     <!-- Toast Notification -->
     <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ==================== LOGIN MODAL ==================== -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content" style="max-width: 400px; padding: 2.5rem; text-align: center;">
+            <button class="modal-close" onclick="closeLoginModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-icon" style="margin: 0 auto 1.5rem; width:60px; height:60px; background:var(--bg-card); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--accent-1); font-size:1.5rem;"><i class="fas fa-lock"></i></div>
+            <h2 style="margin-bottom: 0.5rem;">Welcome Back</h2>
+            <p style="color:var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Please log in to continue building your resume and portfolio.</p>
+            
+            <form onsubmit="handleLogin(event)" style="text-align: left;">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com" required style="width:100%; border-radius:var(--radius-md); padding:0.85rem 1rem; background:var(--bg-card); border:1.5px solid var(--border-color); color:var(--text-primary); margin-top:0.4rem;">
+                </div>
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required style="width:100%; border-radius:var(--radius-md); padding:0.85rem 1rem; background:var(--bg-card); border:1.5px solid var(--border-color); color:var(--text-primary); margin-top:0.4rem;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:1.5rem;">
+                    <i class="fas fa-sign-in-alt"></i> Sign In to Continue
+                </button>
+            </form>
+            <p style="margin-top: 1.5rem; font-size: 0.85rem; color:var(--text-muted);">
+                Don't have an account? <span style="color:var(--accent-1); cursor:pointer;">Sign up for free</span>
+            </p>
+        </div>
+    </div>
 
     <!-- AI Enhancement Modal -->
     <div class="modal-overlay" id="aiModal">
