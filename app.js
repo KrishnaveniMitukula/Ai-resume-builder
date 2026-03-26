@@ -190,6 +190,14 @@ function showSection(section) {
         document.getElementById('portfolioSection').classList.remove('hidden');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Track Section View
+    if (typeof gtag === 'function') {
+        gtag('event', 'page_view_section', {
+            'section_name': section,
+            'user_name': userName || 'Guest'
+        });
+    }
 }
 
 document.getElementById('navLogo').addEventListener('click', (e) => { e.preventDefault(); showSection('landing'); });
@@ -402,6 +410,14 @@ function generateResume() {
         overlay.classList.remove('active');
         showSection('preview');
         showToast('Resume generated successfully!');
+
+        // Track Resume Generation
+        if (typeof gtag === 'function') {
+            gtag('event', 'generate_resume', {
+                'event_category': 'Engagement',
+                'event_label': currentTemplate
+            });
+        }
     }, 1500);
 }
 function switchTemplate(template) {
@@ -983,6 +999,14 @@ function downloadPDF() {
         
         setTimeout(() => URL.revokeObjectURL(blobUrl), 100);
         showToast('PDF downloaded successfully!');
+        
+        // Track PDF Download
+        if (typeof gtag === 'function') {
+            gtag('event', 'download_pdf', {
+                'event_category': 'Conversion',
+                'event_label': currentTemplate
+            });
+        }
     });
 }
 function downloadWord() {
@@ -1015,6 +1039,14 @@ function downloadWord() {
     }
     document.body.removeChild(downloadLink);
     showToast('Word Document downloaded successfully!');
+
+    // Track Word Download
+    if (typeof gtag === 'function') {
+        gtag('event', 'download_word', {
+            'event_category': 'Conversion',
+            'event_label': currentTemplate
+        });
+    }
 }
 function showToast(message) {
     const container = document.getElementById('toastContainer');
@@ -1178,6 +1210,13 @@ function sharePortfolio() {
     const shareUrl = `${window.location.origin}${window.location.pathname}#shared=${encoded}`;
     navigator.clipboard.writeText(shareUrl).then(() => {
         showToast('Share link copied to clipboard!');
+        // Track Portfolio Share
+        if (typeof gtag === 'function') {
+            gtag('event', 'share_portfolio', {
+                'event_category': 'Engagement',
+                'event_label': resumeData.fullName || 'User'
+            });
+        }
     }).catch(() => {
         const input = document.createElement('input');
         input.value = shareUrl;
